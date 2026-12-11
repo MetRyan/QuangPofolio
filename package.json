@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/bricolage-grotesque": "^5.3.1",
     "@fontsource/noto-serif-display": "^5.3.1",
     "@google/genai": "^1.29.0",
     "@tailwindcss/vite": "^4.1.14",

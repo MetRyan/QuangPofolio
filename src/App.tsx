@@ -10,6 +10,8 @@ import { cn } from "@/src/lib/utils";
 import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
 import ProjectDetailsPage from "./ProjectDetails";
 import ActivityDetailsPage from "./ActivityDetails";
+import HomeV2 from "./v2/HomeV2";
+import DetailV2 from "./v2/DetailV2";
 import AdminPage from "./Admin";
 import { ChatAssistant } from "./components/ChatAssistant";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
@@ -1352,8 +1354,9 @@ export default function App() {
   return (
     <Router>
       <Routes>
+        <Route path="/" element={<HomeV2 content={content} />} />
         <Route
-          path="/"
+          path="/v1"
           element={
             <Home
               projects={projects}
@@ -1367,8 +1370,8 @@ export default function App() {
             />
           }
         />
-        <Route path="/project/:id" element={<ProjectDetailsPage />} />
-        <Route path="/activity/:id" element={<ActivityDetailsPage />} />
+        <Route path="/project/:id" element={<DetailV2 kind="project" />} />
+        <Route path="/activity/:id" element={<DetailV2 kind="activity" />} />
         <Route path="/admin" element={<AdminPage />} />
       </Routes>
       <ChatAssistant />

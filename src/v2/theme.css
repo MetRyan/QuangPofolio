@@ -1,0 +1,99 @@
+/* Redesign theme: cool mist paper, navy ink, jade accent (from the jade pendant in Quang's photos) */
+.v2 {
+  --mist: #eef2f1;
+  --paper: #ffffff;
+  --ink: #102030;
+  --ink-2: #4a5a66;
+  --ink-3: #7b8a93;
+  --jade: #157a5c;
+  --jade-deep: #0e5a44;
+  --jade-soft: #d3e6dd;
+  --line: #d5dedb;
+
+  background: var(--mist);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.v2 ::selection {
+  background: var(--jade-soft);
+  color: var(--ink);
+}
+
+.v2-display {
+  font-family: "Bricolage Grotesque", "Be Vietnam Pro", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.v2-h2 {
+  font-family: "Bricolage Grotesque", "Be Vietnam Pro", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+}
+
+.v2-h3 {
+  font-family: "Bricolage Grotesque", "Be Vietnam Pro", sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.v2 a:focus-visible,
+.v2 button:focus-visible {
+  outline: 2px solid var(--jade);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.v2-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--jade);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: color 0.2s;
+}
+.v2-link:hover {
+  color: var(--jade);
+}
+
+/* Route map: arcs draw once on load */
+.v2-arc {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: v2-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: var(--delay);
+}
+.v2-node {
+  opacity: 0;
+  animation: v2-pop 0.5s ease-out forwards;
+  animation-delay: var(--delay);
+}
+@keyframes v2-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes v2-pop {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-arc {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .v2-node {
+    animation: none;
+    opacity: 1;
+  }
+}
