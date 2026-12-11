@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, MapPin } from "lucide-react";
 import { useParams, useNavigate } from "react-router-dom";
 import { cn } from "@/src/lib/utils";
 import { projectGalleryImages, useSiteContent } from "./data/useSiteContent";
+import { useI18n } from "./i18n/LanguageContext";
 
 const ProjectImageCard = ({ img, title, i, delay }: { img: string; title: string; i: number; delay: number; key?: React.Key }) => {
   const [hasError, setHasError] = useState(false);
@@ -37,6 +38,7 @@ export default function ProjectDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { content, ready } = useSiteContent();
+  const { t, tx } = useI18n();
 
   const project = id
     ? content.projects.find((p) => String(p.id) === id && !p.hidden) ??
@@ -50,7 +52,7 @@ export default function ProjectDetails() {
   if (!ready) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-black text-white">
-        Đang tải...
+        {t("projects.loading")}
       </div>
     );
   }
@@ -59,12 +61,12 @@ export default function ProjectDetails() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-black text-white">
         <div className="text-center space-y-4">
-          <h2 className="text-4xl font-display text-white/40 italic">Dự án không tồn tại</h2>
+          <h2 className="text-4xl font-display text-white/40 italic">{t("projects.notFound")}</h2>
           <button
             onClick={() => navigate("/")}
             className="text-white hover:underline underline-offset-4 cursor-pointer"
           >
-            Quay lại trang chủ
+            {t("projects.backHome")}
           </button>
         </div>
       </div>
@@ -84,7 +86,7 @@ export default function ProjectDetails() {
         </button>
         <div className="pointer-events-auto hidden md:block">
           <span className="text-[10px] tracking-[0.3em] text-white/40 uppercase">
-            Project Details / {id}
+            {t("projects.detailsLabel")} / {id}
           </span>
         </div>
       </nav>
@@ -94,26 +96,26 @@ export default function ProjectDetails() {
           <div className="space-y-6">
             <div className="flex items-center gap-4 animate-fade-rise">
               <span className="text-[10px] font-body tracking-[0.3em] uppercase text-white/40 px-3 py-1 border border-white/10 rounded-full">
-                {project.role}
+                {tx(project.role)}
               </span>
             </div>
             <h1 className="font-display text-6xl md:text-8xl leading-[0.95] tracking-tight animate-fade-rise">
-              {project.title}
+              {tx(project.title)}
             </h1>
           </div>
           <div className="animate-fade-rise-delay space-y-8 pb-4">
             <div className="flex flex-wrap gap-8 text-white/40 text-sm">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4" />
-                <span>{project.location}</span>
+                <span>{tx(project.location)}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
-                <span>{project.date}</span>
+                <span>{tx(project.date)}</span>
               </div>
             </div>
             <p className="text-white/60 text-xl leading-relaxed font-light whitespace-pre-line">
-              {project.longDescription}
+              {tx(project.longDescription)}
             </p>
           </div>
         </div>
@@ -122,14 +124,14 @@ export default function ProjectDetails() {
       <section className="px-8 pb-32 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-6">
           {images.map((img, i) => (
-            <ProjectImageCard key={img} img={img} title={project.title} i={i} delay={i * 0.05} />
+            <ProjectImageCard key={img} img={img} title={tx(project.title)} i={i} delay={i * 0.05} />
           ))}
         </div>
       </section>
 
       <section className="px-8 pb-40 max-w-7xl mx-auto text-center">
         <h3 className="font-display text-4xl text-white/40 italic">
-          "Xây dựng hành trình từ những cảm xúc thực tế."
+          "{t("projects.quote")}"
         </h3>
       </section>
     </div>

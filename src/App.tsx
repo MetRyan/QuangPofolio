@@ -33,6 +33,12 @@ interface Project {
   imageUrl: string;
 }
 
+const SOCIAL_LINKS = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/sapios-error/" },
+  { name: "Facebook", href: "https://www.facebook.com/trannhat.quang.311/" },
+  { name: "Instagram", href: "https://www.instagram.com/sapios_error/?hl=en" },
+];
+
 // --- Components ---
 
 const VoyagerGallery = ({ curated }: { curated: CuratedMomentsContent }) => {
@@ -84,8 +90,8 @@ const VoyagerGallery = ({ curated }: { curated: CuratedMomentsContent }) => {
     >
       <div className="max-w-7xl mx-auto px-6 mb-12 flex justify-between items-end">
         <div className="space-y-2 text-left">
-          <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/30">{curated.label}</span>
-          <h3 className="font-display text-2xl md:text-4xl text-white">{curated.title}</h3>
+          <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/30">{tx(curated.label)}</span>
+          <h3 className="font-display text-2xl md:text-4xl text-white">{tx(curated.title)}</h3>
         </div>
         <div className="flex gap-3">
           <button 
@@ -560,20 +566,30 @@ const Home = ({
   const navigate = useNavigate();
   const { t, tx } = useI18n();
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
-  const activeProject = projects[activeProjectIndex] ?? projects[0];
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const categories = Array.from(new Set(projects.map((p) => p.category).filter(Boolean)));
+  const visibleProjects = activeCategory
+    ? projects.filter((p) => p.category === activeCategory)
+    : projects;
+  const activeProject = visibleProjects[activeProjectIndex] ?? visibleProjects[0];
+
+  const selectCategory = (category: string | null) => {
+    setActiveCategory(category);
+    setActiveProjectIndex(0);
+  };
 
   // Auto-advance logic: Every 5 seconds
   useEffect(() => {
-    if (projects.length === 0) return;
+    if (visibleProjects.length === 0) return;
     const timer = setInterval(() => {
-      setActiveProjectIndex((prev) => (prev + 1) % projects.length);
+      setActiveProjectIndex((prev) => (prev + 1) % visibleProjects.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [activeProjectIndex, projects.length]);
+  }, [activeProjectIndex, visibleProjects.length]);
 
   useEffect(() => {
-    if (activeProjectIndex >= projects.length) setActiveProjectIndex(0);
-  }, [projects.length, activeProjectIndex]);
+    if (activeProjectIndex >= visibleProjects.length) setActiveProjectIndex(0);
+  }, [visibleProjects.length, activeProjectIndex]);
 
   if (!activeProject) {
     return (
@@ -692,10 +708,37 @@ const Home = ({
               <p className="text-white/50 max-w-sm text-lg leading-relaxed">{t("projects.intro")}</p>
             </div>
             
+            {categories.length > 1 && (
+              <div className="flex flex-wrap gap-3 mb-12" role="tablist" aria-label={t("projects.titleMain")}>
+                {[null, ...categories].map((category) => {
+                  const isActive = activeCategory === category;
+                  const count = category ? projects.filter((p) => p.category === category).length : projects.length;
+                  return (
+                    <button
+                      key={category ?? "all"}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => selectCategory(category)}
+                      className={cn(
+                        "rounded-full border px-5 py-2.5 text-xs tracking-[0.15em] uppercase transition-all cursor-pointer",
+                        isActive
+                          ? "bg-white text-black border-white"
+                          : "border-white/15 text-white/60 hover:text-white hover:border-white/40"
+                      )}
+                    >
+                      {category ? tx(category) : t("projects.filterAll")}
+                      <span className={cn("ml-2", isActive ? "text-black/50" : "text-white/30")}>{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-24 items-start">
               {/* Project Navigation List */}
               <div className="space-y-4 text-left max-h-[600px] overflow-y-auto pr-4 custom-scrollbar">
-                {projects.map((project, index) => (
+                {visibleProjects.map((project, index) => (
                   <button
                     key={project.id}
                     onClick={() => setActiveProjectIndex(index)}
@@ -790,20 +833,20 @@ const Home = ({
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <div className="text-center mb-24 space-y-6">
               <h2 className="font-display text-5xl md:text-7xl text-white">
-                {beyondWorkspace.titleMain}{" "}
-                <em className="not-italic text-white/40">{beyondWorkspace.titleEm}</em>
+                {tx(beyondWorkspace.titleMain)}{" "}
+                <em className="not-italic text-white/40">{tx(beyondWorkspace.titleEm)}</em>
               </h2>
-              <p className="text-white/50 text-lg max-w-2xl mx-auto">{beyondWorkspace.subtitle}</p>
+              <p className="text-white/50 text-lg max-w-2xl mx-auto">{tx(beyondWorkspace.subtitle)}</p>
             </div>
 
             {!beyondWorkspace.leadership.hidden && (
             <div className="mb-32 space-y-16">
               <div className="border-l-4 border-white/20 pl-6 space-y-4">
                 <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">
-                  {beyondWorkspace.leadership.label}
+                  {tx(beyondWorkspace.leadership.label)}
                 </span>
                 <h3 className="font-display text-3xl md:text-5xl text-white leading-tight">
-                  {beyondWorkspace.leadership.title}
+                  {tx(beyondWorkspace.leadership.title)}
                 </h3>
               </div>
 
@@ -811,16 +854,16 @@ const Home = ({
                 <div className="flex flex-col gap-6 h-full justify-between">
                   <div className="liquid-glass p-8 rounded-[2rem] border border-white/10 space-y-4 flex-grow">
                     <h4 className="text-sm font-mono uppercase tracking-widest text-white/60">
-                      {beyondWorkspace.leadership.missionTitle}
+                      {tx(beyondWorkspace.leadership.missionTitle)}
                     </h4>
                     <p className="text-white/80 text-lg leading-relaxed font-light whitespace-pre-line">
-                      {beyondWorkspace.leadership.missionText}
+                      {tx(beyondWorkspace.leadership.missionText)}
                     </p>
                   </div>
 
                   <div className="liquid-glass p-8 rounded-[2rem] border border-white/10 space-y-4 flex-shrink-0">
                     <h4 className="text-sm font-mono uppercase tracking-widest text-white/60">
-                      {beyondWorkspace.leadership.rolesTitle}
+                      {tx(beyondWorkspace.leadership.rolesTitle)}
                     </h4>
                     <div className="flex flex-wrap gap-2 pt-2">
                       {beyondWorkspace.leadership.roles.map((role, i) => (
@@ -828,7 +871,7 @@ const Home = ({
                           key={`${role}-${i}`}
                           className="text-xs bg-white/10 hover:bg-white/20 text-white/90 px-4 py-2 rounded-full border border-white/5 transition-all"
                         >
-                          {role}
+                          {tx(role)}
                         </span>
                       ))}
                     </div>
@@ -837,7 +880,7 @@ const Home = ({
 
                 <div className="space-y-6 flex flex-col h-[460px] md:h-[480px]">
                   <h4 className="text-xs font-mono uppercase tracking-widest text-white/40 mb-2 pl-4 flex-shrink-0">
-                    {beyondWorkspace.leadership.programsTitle}
+                    {tx(beyondWorkspace.leadership.programsTitle)}
                   </h4>
                   <div className="space-y-4 overflow-y-auto pr-2 flex-grow custom-scrollbar">
                     {beyondWorkspace.leadership.programs
@@ -847,8 +890,8 @@ const Home = ({
                           key={prog.id}
                           className="liquid-glass p-6 rounded-2xl border border-white/5 hover:border-white/25 transition-all space-y-2"
                         >
-                          <h5 className="font-display text-lg text-white font-medium">{prog.title}</h5>
-                          <p className="text-white/60 text-sm leading-relaxed font-light">{prog.desc}</p>
+                          <h5 className="font-display text-lg text-white font-medium">{tx(prog.title)}</h5>
+                          <p className="text-white/60 text-sm leading-relaxed font-light">{tx(prog.desc)}</p>
                         </div>
                       ))}
                   </div>
@@ -859,15 +902,14 @@ const Home = ({
                 folder={beyondWorkspace.leadership.folder}
                 maxImages={beyondWorkspace.leadership.maxImages}
                 hiddenImages={beyondWorkspace.leadership.hiddenImages}
-                galleryLabel={beyondWorkspace.leadership.galleryLabel}
+                galleryLabel={tx(beyondWorkspace.leadership.galleryLabel)}
               />
             </div>
             )}
   <div className="border-l-4 border-white/20 pl-6 space-y-4">
-                <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">Hoạt động khác</span>
+                <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">{t("beyond.otherActivities")}</span>
                 <h3 className="font-display text-3xl md:text-5xl text-white leading-tight">
-Chạy bộ, Trekking và Flag football không chỉ là thể thao - đó là cách tôi rèn luyện sự bền bỉ và tinh thần kỷ luật và tinh thần lãnh đạo
-
+                  {t("beyond.sportIntro")}
                 </h3>
               </div>
             {/* Layer 2: Thể Thao & Phong Cách Sống */}
@@ -888,7 +930,7 @@ Chạy bộ, Trekking và Flag football không chỉ là thể thao - đó là c
                 <div className="md:col-span-2 md:row-span-1">
                    <div className="liquid-glass w-full h-full rounded-[2rem] flex flex-col items-center justify-center p-8 text-center border border-white/5">
                       <p className="font-display text-3xl text-white mb-2 italic">Life in Motion</p>
-                      <p className="text-white/40 text-sm">Chạy bộ, Trekking và Rugby không chỉ là thể thao - đó là cách tôi rèn luyện sự bền bỉ và tinh thần kỷ luật.</p>
+                      <p className="text-white/40 text-sm">{t("beyond.lifeInMotionDesc")}</p>
                    </div>
                 </div>
               </div>
@@ -898,18 +940,18 @@ Chạy bộ, Trekking và Flag football không chỉ là thể thao - đó là c
             {activities.filter((a) => !a.hidden).map((activity) => (
               <div key={activity.id} className="space-y-16 border-t border-white/5 pt-24 mt-24">
                 <div className="border-l-4 border-white/20 pl-6 space-y-4">
-                  <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">{activity.label}</span>
+                  <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">{tx(activity.label)}</span>
                   <h3 className="font-display text-3xl md:text-5xl text-white leading-tight">
-                    {activity.title}
+                    {tx(activity.title)}
                   </h3>
                   <p className="text-white/50 text-base max-w-4xl font-light leading-relaxed">
-                    {activity.description}
+                    {tx(activity.description)}
                   </p>
                 </div>
                 <ActivityGallery
                   folder={activity.folder}
                   maxImages={activity.maxImages}
-                  galleryLabel={activity.galleryLabel}
+                  galleryLabel={tx(activity.galleryLabel)}
                 />
               </div>
             ))}
@@ -919,33 +961,50 @@ Chạy bộ, Trekking và Flag football không chỉ là thể thao - đó là c
         <section className="py-32 bg-black border-t border-white/5 relative">
           <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-24 items-center">
             <div className="space-y-8">
-              <h2 className="font-display text-6xl md:text-8xl text-white leading-[0.9]">Let's Build <br/> <em className="not-italic text-white/40">Together.</em></h2>
-              <p className="text-white/50 text-xl max-w-md">Luôn sẵn lòng cho những ý tưởng mới, những dự án đột phá và những cơ hội hợp tác ý nghĩa.</p>
+              <h2 className="font-display text-6xl md:text-8xl text-white leading-[0.9]">{t("contact.titleMain")} <br/> <em className="not-italic text-white/40">{t("contact.titleEm")}</em></h2>
+              <p className="text-white/50 text-xl max-w-md">{t("contact.intro")}</p>
               <div className="flex flex-col gap-4 text-white/80">
                 <div className="flex items-center gap-4 group"><div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all"><Mail className="w-5 h-5" /></div><span>quangtnh.asi@gmail.com</span></div>
                 <div className="flex items-center gap-4 group"><div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all"><MapPin className="w-5 h-5" /></div><span>Ho Chi Minh City, Vietnam</span></div>
               </div>
+              <div className="space-y-4 pt-4">
+                <p className="text-xs uppercase tracking-[0.3em] text-white/40">{t("contact.follow")}</p>
+                <div className="flex flex-wrap gap-3">
+                  {SOCIAL_LINKS.map((social) => (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm text-white/80 hover:bg-white hover:text-black transition-all"
+                    >
+                      {social.name}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
             <div className="liquid-glass p-12 rounded-[2rem] space-y-8">
-               <h4 className="text-2xl font-display">Gửi thông điệp</h4>
+               <h4 className="text-2xl font-display">{t("contact.formTitle")}</h4>
                <div className="space-y-4">
-                  <input type="text" placeholder="Họ và tên" className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
-                  <input type="email" placeholder="Email liên hệ" className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
-                  <textarea placeholder="Nội dung" rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
-                  <button className="w-full bg-white text-black font-medium py-5 rounded-xl hover:bg-white/90 transition-all cursor-pointer">Gửi ngay</button>
+                  <input type="text" placeholder={t("contact.name")} className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
+                  <input type="email" placeholder={t("contact.email")} className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
+                  <textarea placeholder={t("contact.message")} rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
+                  <button className="w-full bg-white text-black font-medium py-5 rounded-xl hover:bg-white/90 transition-all cursor-pointer">{t("contact.send")}</button>
                </div>
             </div>
           </div>
           <footer className="mt-32 pt-12 border-t border-white/5 max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8 pb-12">
             <div className="font-display text-2xl">Nhật Quang</div>
             <div className="text-xs tracking-[0.2em] uppercase text-white/30 flex items-center justify-center gap-2">
-          © 2026 Xây dựng sự bền vững từ những hệ thống logic
+          {t("footer.copy")}
           <div className="w-1 h-1 rounded-full bg-green-500/40 animate-pulse" />
         </div>
             <div className="flex gap-8 text-white/40 text-xs tracking-widest uppercase">
-              <a href="https://www.facebook.com/trannhat.quang.311/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Facebook</a>
-              <a href="https://www.instagram.com/sapios_error/?hl=en" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a>
-              <a href="https://www.linkedin.com/in/quang-tr%E1%BA%A7n-nh%E1%BA%ADt-67351b36b/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
+              {SOCIAL_LINKS.map((social) => (
+                <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{social.name}</a>
+              ))}
             </div>
           </footer>
         </section>
@@ -960,11 +1019,6 @@ export default function App() {
 
   useEffect(() => {
     setMounted(true);
-    const link = document.createElement("link");
-    link.href =
-      "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap";
-    link.rel = "stylesheet";
-    document.head.appendChild(link);
   }, []);
 
   const projects: Project[] = content.projects

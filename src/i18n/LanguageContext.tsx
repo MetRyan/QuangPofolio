@@ -1,6 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { LANGS, LANG_STORAGE_KEY, type Lang } from "./languages";
 import { PHRASES, UI, type UiKey } from "./ui";
+import { CONTENT_EN } from "./contentEn";
+
+const ACTIVE_LANGS: readonly Lang[] = ["vi", "en"];
+const normalize = (text: string) => text.split(/\s+/).filter(Boolean).join(" ");
 
 interface LanguageContextValue {
   lang: Lang;
@@ -14,7 +18,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 function readStoredLang(): Lang {
   try {
     const raw = localStorage.getItem(LANG_STORAGE_KEY);
-    if (raw && (LANGS as readonly string[]).includes(raw)) return raw as Lang;
+    if (raw && (ACTIVE_LANGS as readonly string[]).includes(raw)) return raw as Lang;
   } catch {
     /* ignore */
   }
@@ -38,13 +42,16 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   }, [lang]);
 
-  const t = useCallback((key: UiKey) => UI[key][lang] ?? UI[key].vi, [lang]);
+  const t = useCallback((key: UiKey) => UI[key]?.[lang] ?? UI[key]?.vi ?? key, [lang]);
 
   const tx = useCallback(
     (text: string | undefined | null) => {
       if (!text) return "";
       if (lang === "vi") return text;
-      return PHRASES[text]?.[lang] ?? text;
+      const phrase = PHRASES[text]?.[lang];
+      if (phrase) return phrase;
+      if (lang === "en") return CONTENT_EN[normalize(text)] ?? text;
+      return text;
     },
     [lang]
   );

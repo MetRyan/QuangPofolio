@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Instrument Serif", serif;
-  --font-body: "Inter", sans-serif;
+  --font-display: "Noto Serif Display", "Noto Serif", Georgia, serif;
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
   
   --background: 201 100% 13%;
   --foreground: 0 0% 100%;

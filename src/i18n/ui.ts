@@ -42,9 +42,13 @@ export type UiKey =
   | "footer.copy"
   | "lang.label"
   | "chat.greeting"
-  | "chat.placeholder";
+  | "chat.placeholder"
+  | "projects.filterAll"
+  | "contact.follow";
 
-export const UI: Record<UiKey, Record<Lang, string>> = {
+export const UI: Record<UiKey, { vi: string } & Partial<Record<Lang, string>>> = {
+  "projects.filterAll": { vi: "Tất cả", en: "All" },
+  "contact.follow": { vi: "Kết nối với tôi", en: "Connect with me" },
   "nav.home": { vi: "Trang chủ", en: "Home", ko: "홈", ja: "ホーム", zh: "首页" },
   "nav.projects": { vi: "Dự án", en: "Projects", ko: "프로젝트", ja: "プロジェクト", zh: "项目" },
   "nav.beyond": { vi: "Beyond Workspace", en: "Beyond Workspace", ko: "워크스페이스 너머", ja: "ワークスペースの先へ", zh: "工作之外" },
