@@ -6,6 +6,7 @@ function deepMergeContent(base: SiteContent, override: Partial<SiteContent>): Si
   return {
     site: { ...base.site, ...(override.site ?? {}) },
     awards: override.awards ?? base.awards,
+    skills: { ...base.skills, ...(override.skills ?? {}) },
     projects: override.projects ?? base.projects,
     curatedMoments: { ...base.curatedMoments, ...(override.curatedMoments ?? {}) },
     activities: override.activities ?? base.activities,

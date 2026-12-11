@@ -9,6 +9,7 @@ export const defaultContent: SiteContent = {
     activitiesPreviewCount: 6,
   },
   awards: [],
+  skills: { hidden: false, chips: [], chipsEn: [], items: [] },
   projects: [
     {
       id: 8,

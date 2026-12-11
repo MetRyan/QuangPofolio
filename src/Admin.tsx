@@ -22,6 +22,9 @@ import type {
   AwardItem,
   AwardTextField,
   SiteSettings,
+  SkillItem,
+  SkillTextField,
+  SkillsContent,
   ProjectTextField,
   BeyondWorkspaceContent,
   EducationItem,
@@ -46,7 +49,7 @@ import {
   useSiteContent,
 } from "./data/useSiteContent";
 
-type Tab = "projects" | "curated" | "activities" | "awards" | "about" | "beyond" | "site";
+type Tab = "projects" | "curated" | "activities" | "awards" | "skills" | "about" | "beyond" | "site";
 
 function moveItem<T>(list: T[], from: number, to: number): T[] {
   if (to < 0 || to >= list.length || from === to) return list;
@@ -371,9 +374,10 @@ export default function AdminPage() {
               ["curated", "2. Curated Moments"],
               ["activities", "3. Hoạt động khác"],
               ["awards", "4. Giải thưởng"],
-              ["about", "5. Học vấn & KN"],
-              ["beyond", "6. Beyond Workspace"],
-              ["site", "7. Cài đặt chung"],
+              ["skills", "5. Kỹ năng"],
+              ["about", "6. Học vấn & KN"],
+              ["beyond", "7. Beyond Workspace"],
+              ["site", "8. Cài đặt chung"],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -425,6 +429,8 @@ export default function AdminPage() {
             onChange={(awards) => patch({ ...content, awards })}
           />
         )}
+
+        {tab === "skills" && <SkillsAdmin skills={content.skills} onChange={(skills) => patch({ ...content, skills })} />}
 
         {tab === "site" && <SiteAdmin site={content.site} onChange={(site) => patch({ ...content, site })} />}
 
@@ -630,6 +636,124 @@ function SiteAdmin({ site, onChange }: { site: SiteSettings; onChange: (site: Si
         value={String(site.activitiesPreviewCount)}
         onChange={(v) => onChange({ ...site, activitiesPreviewCount: Math.max(1, Number(v) || 6) })}
       />
+    </div>
+  );
+}
+
+function SkillsAdmin({ skills, onChange }: { skills: SkillsContent; onChange: (skills: SkillsContent) => void }) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const lines = (v: string) => v.split("\n").map((x) => x.trim()).filter(Boolean);
+  const patchItem = (id: string, fn: (s: SkillItem) => SkillItem) =>
+    onChange({ ...skills, items: skills.items.map((s) => (s.id === id ? fn(s) : s)) });
+  const patchEn = (id: string, field: SkillTextField, v: string) =>
+    patchItem(id, (s) => ({ ...s, en: { ...(s.en ?? {}), [field]: v } }));
+
+  return (
+    <div className="space-y-8 max-w-4xl">
+      <div className="flex items-center justify-between">
+        <h2 className="font-display text-2xl">Kỹ năng &amp; Năng lực</h2>
+        <label className="flex items-center gap-2 text-sm text-white/60 cursor-pointer">
+          <input type="checkbox" checked={!skills.hidden} onChange={(e) => onChange({ ...skills, hidden: !e.target.checked })} />
+          Hiện mục này
+        </label>
+      </div>
+      <p className="text-xs text-white/40">
+        Mục nằm dưới phần Kinh nghiệm. Mỗi năng lực chỉ hiện tiêu đề + 1 dòng tóm tắt; phần chi tiết hiện khi người xem bấm "Xem thêm".
+      </p>
+
+      <div className="liquid-glass rounded-[2rem] border border-white/10 p-6 grid md:grid-cols-2 gap-4">
+        <Field
+          label="Thẻ kỹ năng — mỗi dòng một kỹ năng"
+          textarea
+          value={skills.chips.join("\n")}
+          onChange={(v) => onChange({ ...skills, chips: lines(v) })}
+        />
+        <Field
+          label="Thẻ kỹ năng (EN) — cùng thứ tự"
+          textarea
+          value={(skills.chipsEn ?? []).join("\n")}
+          onChange={(v) => onChange({ ...skills, chipsEn: lines(v) })}
+        />
+      </div>
+
+      <div className="space-y-3">
+        <div className="flex justify-between items-center">
+          <h3 className="font-display text-xl">Năng lực chính</h3>
+          <button
+            onClick={() => {
+              const item: SkillItem = { id: `skill-${Date.now()}`, title: "Năng lực mới", summary: "", detail: "", hidden: false };
+              onChange({ ...skills, items: [...skills.items, item] });
+              setOpenId(item.id);
+            }}
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-white text-black text-sm cursor-pointer"
+          >
+            <Plus size={14} /> Thêm năng lực
+          </button>
+        </div>
+        {skills.items.map((s, index) => (
+          <div key={s.id} className={cn("rounded-2xl border p-4 space-y-4", s.hidden ? "border-white/5 opacity-60" : "border-white/10")}>
+            <div className="flex gap-3 items-center">
+              <div className="flex flex-col gap-0.5">
+                <button
+                  title="Đưa lên"
+                  disabled={index === 0}
+                  onClick={() => onChange({ ...skills, items: moveItem(skills.items, index, index - 1) })}
+                  className="w-7 h-7 rounded-md border border-white/10 flex items-center justify-center hover:bg-white/10 disabled:opacity-20 cursor-pointer"
+                >
+                  <ChevronUp size={14} />
+                </button>
+                <button
+                  title="Đưa xuống"
+                  disabled={index === skills.items.length - 1}
+                  onClick={() => onChange({ ...skills, items: moveItem(skills.items, index, index + 1) })}
+                  className="w-7 h-7 rounded-md border border-white/10 flex items-center justify-center hover:bg-white/10 disabled:opacity-20 cursor-pointer"
+                >
+                  <ChevronDown size={14} />
+                </button>
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-display text-lg truncate">{s.title}</p>
+                <p className="text-xs text-white/40 truncate">{s.summary}</p>
+              </div>
+              <button
+                title={s.hidden ? "Hiện" : "Ẩn"}
+                onClick={() => patchItem(s.id, (x) => ({ ...x, hidden: !x.hidden }))}
+                className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 cursor-pointer"
+              >
+                {s.hidden ? <EyeOff size={14} /> : <Eye size={14} />}
+              </button>
+              <button
+                onClick={() => setOpenId(openId === s.id ? null : s.id)}
+                className="px-3 h-9 rounded-full border border-white/10 text-xs hover:bg-white/5 cursor-pointer"
+              >
+                {openId === s.id ? "Đóng" : "Sửa"}
+              </button>
+              <button
+                onClick={() => {
+                  if (confirm(`Xóa "${s.title}"?`)) onChange({ ...skills, items: skills.items.filter((x) => x.id !== s.id) });
+                }}
+                className="w-9 h-9 rounded-full border border-red-500/30 text-red-300 flex items-center justify-center hover:bg-red-500/10 cursor-pointer"
+              >
+                <Trash2 size={14} />
+              </button>
+            </div>
+            {openId === s.id && (
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-3">
+                  <Field label="Tiêu đề" value={s.title} onChange={(v) => patchItem(s.id, (x) => ({ ...x, title: v }))} />
+                  <Field label="Tóm tắt 1 dòng (luôn hiện)" value={s.summary} onChange={(v) => patchItem(s.id, (x) => ({ ...x, summary: v }))} />
+                  <Field label="Chi tiết (hiện khi bấm Xem thêm)" textarea value={s.detail} onChange={(v) => patchItem(s.id, (x) => ({ ...x, detail: v }))} />
+                </div>
+                <div className="space-y-3 rounded-2xl border border-sky-300/20 bg-sky-300/5 p-4">
+                  <Field label="Tiêu đề (EN)" value={s.en?.title ?? ""} onChange={(v) => patchEn(s.id, "title", v)} />
+                  <Field label="Tóm tắt (EN)" value={s.en?.summary ?? ""} onChange={(v) => patchEn(s.id, "summary", v)} />
+                  <Field label="Chi tiết (EN)" textarea value={s.en?.detail ?? ""} onChange={(v) => patchEn(s.id, "detail", v)} />
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

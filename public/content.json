@@ -23,6 +23,105 @@
       }
     }
   ],
+  "skills": {
+    "hidden": false,
+    "chips": [
+      "Lập kế hoạch & Ngân sách",
+      "Quản lý đối tác & các bên liên quan",
+      "Thâm nhập thị trường & Kết nối kinh doanh",
+      "Tổ chức sự kiện & Xúc tiến thương mại",
+      "Họp B2B / B2G & sự kiện thương mại",
+      "Lãnh đạo nhóm",
+      "Theo dõi dự án, KPI & báo cáo",
+      "Excel, PowerPoint, Google Workspace",
+      "Kỹ thuật phần mềm & UX cơ bản"
+    ],
+    "chipsEn": [
+      "Planning & Budgeting",
+      "Stakeholder & Partner Management",
+      "Market Entry & Business Matching",
+      "Event & Trade Activation",
+      "B2B / B2G meetings & trade events",
+      "Team Leadership",
+      "Project tracking, KPIs & reporting",
+      "Excel, PowerPoint, Google Workspace",
+      "Software Engineering & UX basics"
+    ],
+    "items": [
+      {
+        "id": "skill-1",
+        "title": "Lập kế hoạch & ngân sách dự án",
+        "summary": "Quản lý trọn vòng đời các chương trình trong nước và quốc tế.",
+        "detail": "Phụ trách phạm vi dự án, kế hoạch công việc, tiến độ, ngân sách, thanh toán, sản phẩm bàn giao và phối hợp thực thi giữa các bộ phận.",
+        "hidden": false,
+        "en": {
+          "title": "Project planning & budgeting",
+          "summary": "Managed national and international programmes end-to-end.",
+          "detail": "Covered project scope, workplans, timelines, budgets, payments, deliverables and cross-functional execution."
+        }
+      },
+      {
+        "id": "skill-2",
+        "title": "Hợp tác công nghiệp Hàn – Việt",
+        "summary": "Kết nối startup Hàn Quốc với doanh nghiệp, khu công nghiệp và chuyên gia Việt Nam để khám phá thị trường và thử nghiệm PoC.",
+        "detail": "Điều phối chương trình K-WATER Korean Startup Market Entry & Collaborative PoC (Korea MSS, KISED, K-water, AndOne). Là đầu mối làm việc hằng ngày với AndOne Co., Ltd.: điều phối tham quan khu công nghiệp, gặp gỡ chuyên gia và các phiên PoC trực tuyến.",
+        "hidden": false,
+        "en": {
+          "title": "Korea–Vietnam industrial cooperation",
+          "summary": "Connected Korean startups with Vietnamese businesses, industrial parks and experts for market discovery and PoC opportunities.",
+          "detail": "Coordinated the K-WATER Korean Startup Market Entry & Collaborative PoC Program (Korea MSS, KISED, K-water, AndOne). Served as the day-to-day counterpart for AndOne Co., Ltd., coordinating industrial field visits, expert meetings and online PoC sessions."
+        }
+      },
+      {
+        "id": "skill-3",
+        "title": "Điều phối đối tác & cơ quan",
+        "summary": "Làm việc với cơ quan nhà nước, chính quyền địa phương, doanh nghiệp, trường đại học và đối tác quốc tế.",
+        "detail": "Phối hợp chặt chẽ với AndOne Co., Ltd. (đối tác triển khai phía Hàn Quốc) trong giao tiếp xuyên biên giới, phối hợp thể chế và triển khai các chương trình Hàn – Việt như K-WATER và GreenBio.",
+        "hidden": false,
+        "en": {
+          "title": "Stakeholder & institutional coordination",
+          "summary": "Worked with government agencies, local authorities, corporates, universities and international partners.",
+          "detail": "Worked closely with AndOne Co., Ltd. as the Korean implementation partner, facilitating cross-border communication, institutional coordination and delivery of Korea–Vietnam programmes including K-WATER and GreenBio."
+        }
+      },
+      {
+        "id": "skill-4",
+        "title": "Phát triển thị trường & kết nối kinh doanh quốc tế",
+        "summary": "Kết nối doanh nghiệp Hàn Quốc, Úc, Nhật Bản, Phần Lan với Việt Nam qua gặp gỡ B2B/B2G 1:1.",
+        "detail": "Thực hiện qua K-WATER, Austrade Vietnam Market Deep-Dive Series, SiteCatcher Japan M&A Matching và Startups Meet Finland; hỗ trợ sàng lọc SME, làm việc với nhà đầu tư và khảo sát thị trường.",
+        "hidden": false,
+        "en": {
+          "title": "Market development & international business matching",
+          "summary": "Facilitated Korea, Australia, Japan and Finland – Vietnam business connections through 1:1 B2B/B2G meetings.",
+          "detail": "Delivered through K-WATER, the Austrade Vietnam Market Deep-Dive Series, SiteCatcher Japan M&A matching and Startups Meet Finland; supported SME screening, investor engagement and market exploration."
+        }
+      },
+      {
+        "id": "skill-5",
+        "title": "Theo dõi & báo cáo dự án",
+        "summary": "Theo dõi cột mốc, xây dựng KPI và lập báo cáo đánh giá sau chương trình cho đối tác và ban lãnh đạo.",
+        "detail": "Đôn đốc các bên liên quan, tổng hợp phản hồi của người tham gia và đối tác. Điều phối Giai đoạn 2 của GreenBio Cohort 2 tại Cần Thơ cùng Sở Khoa học & Công nghệ và KVIP.",
+        "hidden": false,
+        "en": {
+          "title": "Project monitoring & reporting",
+          "summary": "Tracked milestones, set KPIs and prepared post-programme evaluation reports for partners and management.",
+          "detail": "Coordinated stakeholder follow-ups and consolidated participant and partner feedback. Coordinated Phase 2 of GreenBio Cohort 2 in Can Tho with the Department of Science & Technology and KVIP."
+        }
+      },
+      {
+        "id": "skill-6",
+        "title": "Triển khai chương trình quốc tế",
+        "summary": "Thực hiện hơn 10 chương trình trong nước và quốc tế.",
+        "detail": "Bao gồm TECHFEST Vietnam, Vietnam Innovation Challenge (NIC & Meta), đoàn công tác quốc tế, tham quan khu công nghiệp, workshop, hoạt động xúc tiến thương mại và các phiên kết nối kinh doanh.",
+        "hidden": false,
+        "en": {
+          "title": "International programme execution",
+          "summary": "Delivered 10+ national and international programmes.",
+          "detail": "Including TECHFEST Vietnam, Vietnam Innovation Challenge (NIC & Meta), international delegations, industrial field visits, workshops, trade promotion activities and business matchmaking sessions."
+        }
+      }
+    ]
+  },
   "projects": [
     {
       "id": 11,
@@ -273,6 +372,38 @@
   },
   "activities": [
     {
+      "id": "activity-wise-hcmc-2026",
+      "label": "Bàn tròn thảo luận · WISE HCMC+ 2026",
+      "title": "Huy động đầu tư vào công nghệ tiên phong cho TP. Hồ Chí Minh",
+      "description": "Chiều 03/12/2026, Startup Vietnam Foundation (SVF) tham gia bàn tròn “Mobilising Investment in Frontier Technology for Ho Chi Minh City” tại WISE HCMC+ 2026, cùng hơn 10 lãnh đạo cấp cao từ cơ quan quản lý, Trung tâm Tài chính Quốc tế Việt Nam (VIFC), quỹ đầu tư, doanh nghiệp và hệ sinh thái đổi mới sáng tạo.\n\nNhững góc nhìn đáng chú ý:\n1. Nhà đầu tư quan tâm cả khả năng thoái vốn, không chỉ khả năng sinh lời — thị trường hấp dẫn cần cơ chế minh bạch, ổn định, có thể dự đoán cho toàn bộ vòng đời đầu tư.\n2. Rào cản pháp lý, thuế và thủ tục gia nhập thị trường vẫn là bài toán cần giải: cơ hội thị trường thôi là chưa đủ.\n3. Dòng vốn quốc tế cần cơ chế luân chuyển thông suốt — nhiều quỹ vẫn đi vòng qua pháp nhân tại Singapore trước khi rót vốn vào Việt Nam.\n4. Chuyển từ tư duy phát triển công nghệ sang ứng dụng và thương mại hóa công nghệ: lợi thế nằm ở việc ai ứng dụng hiệu quả nhất.\n5. Từ “doanh nghiệp đủ sức gọi vốn” (Investable Companies) đến “hệ sinh thái đủ sức thu hút đầu tư” (Investable Ecosystem).\n\nSuy ngẫm: huy động vốn cho công nghệ tiên phong là câu chuyện về niềm tin, khả năng vận hành và năng lực kết nối của cả hệ sinh thái. Thu hút vốn là điểm khởi đầu; xây dựng hệ sinh thái để công nghệ được ứng dụng, thương mại hóa và tạo giá trị bền vững mới là đích đến.",
+      "galleryLabel": "Khoảnh khắc tại WISE HCMC+ 2026",
+      "folder": "wise_hcmc_2026",
+      "maxImages": 5,
+      "hidden": false,
+      "en": {
+        "label": "Roundtable · WISE HCMC+ 2026",
+        "title": "Mobilising Investment in Frontier Technology for Ho Chi Minh City",
+        "description": "On the afternoon of 3 December 2026, Startup Vietnam Foundation (SVF) joined the roundtable “Mobilising Investment in Frontier Technology for Ho Chi Minh City” at WISE HCMC+ 2026, alongside more than 10 senior leaders from regulators, the Vietnam International Financial Centre (VIFC), investment funds, corporates and innovation-ecosystem organisations.\n\nKey takeaways:\n1. Investors look at exit potential, not just returns — an attractive market needs transparent, stable and predictable rules across the whole investment lifecycle.\n2. Legal, tax and market-entry procedures remain hurdles: market opportunity alone is not enough.\n3. International capital needs smooth channels — many funds still route through a Singapore entity before investing in Vietnam.\n4. Shift from developing technology to applying and commercialising it: the edge lies in who applies technology most effectively.\n5. Move from building “Investable Companies” to building an “Investable Ecosystem”.\n\nReflection: mobilising capital for frontier technology is about the trust, operational capability and connectivity of the whole ecosystem. Attracting capital is the starting point; building an ecosystem where technology is applied, commercialised and creates lasting value is the destination.",
+        "galleryLabel": "Moments at WISE HCMC+ 2026"
+      }
+    },
+    {
+      "id": "activity-vsic-2026",
+      "label": "Vinh dự ngồi ghế Ban Giám khảo",
+      "title": "VSIC 2026 – Vietnam Social Innovation Challenge · Chung kết miền Nam",
+      "description": "Vinh dự tham gia Ban Giám khảo (đại diện Innoex) tại Chung kết miền Nam VSIC 2026 – Vietnam Social Innovation Challenge, cuộc thi toàn quốc trao quyền cho người trẻ phát triển giải pháp cho các thách thức xã hội.",
+      "galleryLabel": "Khoảnh khắc chấm thi",
+      "folder": "vsic2026",
+      "maxImages": 10,
+      "hidden": false,
+      "en": {
+        "label": "Honored to serve on the judging panel",
+        "title": "VSIC 2026 – Vietnam Social Innovation Challenge · Southern Final",
+        "description": "Honored to join VSIC 2026 – Vietnam Social Innovation Challenge as a judge (representing Innoex) at the Southern Final, a nationwide competition empowering young people to develop solutions to social challenges.",
+        "galleryLabel": "Judging moments"
+      }
+    },
+    {
       "id": "activity-1790615093014",
       "label": "HÀNH TRÌNH TẠI THƯỢNG HẢI & TÔ CHÂU: HÀNH TRÌNH CHUYỂN HÓA ",
       "title": "EVOLEAD INNOVATORS  SEASON 3",
@@ -343,19 +474,6 @@
         "label": "Honored to serve on the judging panel",
         "title": "The \"Agricultural Startup – Smart Agriculture & Digital Transformation\" competition with 8 participating universities",
         "description": "An emotional day witnessing the passion and breakthrough ideas of the 15 best teams after several qualifying rounds. Youthful creativity combined with digital technology is the key to elevating Vietnamese agriculture in the future."
-      }
-    },
-    {
-      "id": "activity-vsic-2026",
-      "label": "Vinh dự ngồi ghế Ban Giám khảo",
-      "title": "VSIC 2026 – Vietnam Social Innovation Challenge",
-      "description": "Honored to join VSIC 2026 – Vietnam Social Innovation Challenge as a judge, a nationwide competition empowering young people to develop solutions to social challenges.",
-      "galleryLabel": "VSIC 2026",
-      "folder": "VSIC2026",
-      "maxImages": 20,
-      "hidden": true,
-      "en": {
-        "label": "Honored to serve on the judging panel"
       }
     }
   ],

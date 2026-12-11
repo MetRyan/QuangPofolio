@@ -22,6 +22,8 @@ import type {
   ProjectContent,
   AwardItem,
   SiteSettings,
+  SkillsContent,
+  SkillItem,
 } from "./data/types";
 import { curatedImageList, useSiteContent } from "./data/useSiteContent";
 
@@ -400,6 +402,60 @@ const ActivityCard = ({
   );
 };
 
+const SkillsBlock = ({ skills }: { skills: SkillsContent }) => {
+  const { t, lang } = useI18n();
+  const chips = skills.chips.map((c, i) => (lang === "en" && skills.chipsEn?.[i]?.trim() ? skills.chipsEn[i] : c));
+  const items = skills.items.filter((s) => !s.hidden);
+  return (
+    <div id="skills" className="border-t border-white/5 mt-32 pt-24 text-left space-y-12">
+      <h2 className="font-display text-5xl text-white">
+        {t("skills.titleMain")} <em className="not-italic text-white/40">{t("skills.titleEm")}</em>
+      </h2>
+      {chips.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {chips.map((c, i) => (
+            <span key={`${c}-${i}`} className="text-sm bg-white/5 text-white/80 px-4 py-2 rounded-full border border-white/10">
+              {c}
+            </span>
+          ))}
+        </div>
+      )}
+      {items.length > 0 && (
+        <div className="grid md:grid-cols-2 gap-x-12 border-t border-white/5">
+          {items.map((item) => (
+            <SkillRow key={item.id} item={item} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const SkillRow = ({ item }: { item: SkillItem; key?: React.Key }) => {
+  const { t, tf } = useI18n();
+  const [open, setOpen] = useState(false);
+  const detail = tf(item.detail, item.en?.detail);
+  return (
+    <div className="py-6 border-b border-white/5 space-y-2">
+      <h4 className="font-display text-xl text-white">{tf(item.title, item.en?.title)}</h4>
+      <p className="text-white/60 leading-relaxed">{tf(item.summary, item.en?.summary)}</p>
+      {detail && (
+        <>
+          {open && <p className="text-white/45 text-sm leading-relaxed whitespace-pre-line">{detail}</p>}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            className="text-xs uppercase tracking-widest text-white/40 hover:text-white transition-colors cursor-pointer"
+          >
+            {open ? t("skills.less") : `${t("skills.more")} +`}
+          </button>
+        </>
+      )}
+    </div>
+  );
+};
+
 const AwardRow = ({ award }: { award: AwardItem; key?: React.Key }) => {
   const { tf } = useI18n();
   const images = Array.from({ length: Math.min(award.maxImages || 0, 3) }, (_, i) => `/assets/projects/${award.folder}/${i + 1}.jpg`);
@@ -685,7 +741,9 @@ const Home = ({
   beyondWorkspace,
   site,
   awards,
+  skills,
 }: {
+  skills: SkillsContent;
   site: SiteSettings;
   awards: AwardItem[];
   projects: Project[];
@@ -843,6 +901,10 @@ const Home = ({
                 </div>
               </div>
             </div>
+
+          {!skills.hidden && (skills.chips.length > 0 || skills.items.some((s) => !s.hidden)) && (
+            <SkillsBlock skills={skills} />
+          )}
 
           {visibleAwards.length > 0 && (
             <div id="awards" className="border-t border-white/5 mt-32 pt-24 text-left">
@@ -1244,6 +1306,7 @@ export default function App() {
               curated={content.curatedMoments}
               activities={content.activities}
               site={content.site}
+              skills={content.skills}
               awards={content.awards}
               about={content.about}
               beyondWorkspace={content.beyondWorkspace}

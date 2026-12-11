@@ -136,8 +136,31 @@ export interface SiteSettings {
   en?: Partial<Record<"heroBadgeLabel" | "heroBadgeValue", string>>;
 }
 
+export type SkillTextField = "title" | "summary" | "detail";
+
+export interface SkillItem {
+  id: string;
+  title: string;
+  /** One short line shown by default */
+  summary: string;
+  /** Longer text shown after "See more" */
+  detail: string;
+  hidden: boolean;
+  en?: Partial<Record<SkillTextField, string>>;
+}
+
+export interface SkillsContent {
+  hidden: boolean;
+  /** Short skill tags (Vietnamese) */
+  chips: string[];
+  /** Same tags in English, same order (optional) */
+  chipsEn: string[];
+  items: SkillItem[];
+}
+
 export interface SiteContent {
   site: SiteSettings;
+  skills: SkillsContent;
   awards: AwardItem[];
   projects: ProjectContent[];
   curatedMoments: CuratedMomentsContent;

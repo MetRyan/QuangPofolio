@@ -51,6 +51,10 @@ export type UiKey =
   | "activities.less"
   | "activities.viewDetails"
   | "awards.titleMain"
+  | "skills.titleMain"
+  | "skills.titleEm"
+  | "skills.more"
+  | "skills.less"
   | "awards.titleEm"
   | "contact.follow";
 
@@ -63,6 +67,10 @@ export const UI: Record<UiKey, { vi: string } & Partial<Record<Lang, string>>> =
   "activities.less": { vi: "Thu gọn", en: "Show less" },
   "activities.viewDetails": { vi: "Xem chi tiết", en: "View details" },
   "awards.titleMain": { vi: "Giải thưởng &", en: "Awards &" },
+  "skills.titleMain": { vi: "Kỹ năng &", en: "Skills &" },
+  "skills.titleEm": { vi: "Năng lực", en: "Capabilities" },
+  "skills.more": { vi: "Xem thêm", en: "See more" },
+  "skills.less": { vi: "Thu gọn", en: "Show less" },
   "awards.titleEm": { vi: "Ghi nhận", en: "Recognition" },
   "contact.follow": { vi: "Kết nối với tôi", en: "Connect with me" },
   "nav.home": { vi: "Trang chủ", en: "Home", ko: "홈", ja: "ホーム", zh: "首页" },
