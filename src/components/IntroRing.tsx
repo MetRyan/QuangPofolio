@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useI18n } from "../i18n/LanguageContext";
 
-const SEEN_KEY = "quang_portfolio_intro_seen";
 const AUTO_CLOSE_MS = 4500;
 
 function shuffle<T>(list: T[]): T[] {
@@ -14,14 +13,11 @@ function shuffle<T>(list: T[]): T[] {
   return a;
 }
 
+// Shown on every full page load / refresh, but not again when moving between pages inside the site
+let shownThisLoad = false;
+
 function shouldShowIntro(): boolean {
-  try {
-    // "?intro" in the address always shows it (handy for checking)
-    if (new URLSearchParams(window.location.search).has("intro")) return true;
-    return sessionStorage.getItem(SEEN_KEY) !== "1";
-  } catch {
-    return true;
-  }
+  return !shownThisLoad;
 }
 
 function prefersReducedMotion(): boolean {
@@ -34,7 +30,7 @@ function prefersReducedMotion(): boolean {
 
 /**
  * Opening screen: two rotating rings of photos around the name.
- * Plays once per browser session, closes by itself or on click / scroll / key press.
+ * Plays on every page load (refresh included), closes by itself or on click / scroll / key press.
  */
 export function IntroRing({ images, name }: { images: string[]; name: string }) {
   const { t } = useI18n();
@@ -52,12 +48,8 @@ export function IntroRing({ images, name }: { images: string[]; name: string }) 
   }, [images]);
 
   const close = useCallback(() => {
+    shownThisLoad = true;
     setVisible(false);
-    try {
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      /* ignore */
-    }
   }, []);
 
   useEffect(() => {
