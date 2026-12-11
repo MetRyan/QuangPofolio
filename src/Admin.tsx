@@ -18,6 +18,8 @@ import { cn } from "@/src/lib/utils";
 import type {
   AboutContent,
   ActivityContent,
+  ActivityTextField,
+  ProjectTextField,
   BeyondWorkspaceContent,
   EducationItem,
   ExperienceItem,
@@ -237,14 +239,14 @@ export default function AdminPage() {
             </label>
             <button
               onClick={() => {
-                if (confirm("Xóa bản chỉnh sửa local và về mặc định?")) {
+                if (confirm("Bỏ bản nháp đang lưu trên máy này và tải nội dung mới nhất từ website?")) {
                   resetToDefault();
-                  flash("Đã reset");
+                  flash("Đã tải bản mới nhất từ website");
                 }
               }}
               className="px-4 py-2 rounded-full border border-white/15 text-sm hover:bg-white/5 cursor-pointer"
             >
-              Reset
+              Tải bản mới nhất
             </button>
             <button onClick={logout} className="px-4 py-2 rounded-full bg-white text-black text-sm cursor-pointer">
               Đăng xuất
@@ -437,6 +439,13 @@ function ProjectsAdmin({
   onChange: (projects: ProjectContent[]) => void;
 }) {
   const editing = projects.find((p) => p.id === editingId) ?? null;
+  const categories = Array.from(new Set(projects.map((p) => p.category).filter(Boolean)));
+  const categoryEn = (category: string) =>
+    projects.find((p) => p.category === category && p.en?.category)?.en?.category ?? "";
+  const patch = (fn: (p: ProjectContent) => ProjectContent) =>
+    onChange(projects.map((p) => (editing && p.id === editing.id ? fn(p) : p)));
+  const patchEn = (field: ProjectTextField, value: string) =>
+    patch((p) => ({ ...p, en: { ...(p.en ?? {}), [field]: value } }));
 
   return (
     <div className="grid lg:grid-cols-2 gap-8">
@@ -528,12 +537,44 @@ function ProjectsAdmin({
             <Field label="Tiêu đề" value={editing.title} onChange={(v) => onChange(projects.map((p) => (p.id === editing.id ? { ...p, title: v } : p)))} />
             <Field label="Subtitle" value={editing.subtitle} onChange={(v) => onChange(projects.map((p) => (p.id === editing.id ? { ...p, subtitle: v } : p)))} />
             <Field label="Role" value={editing.role} onChange={(v) => onChange(projects.map((p) => (p.id === editing.id ? { ...p, role: v } : p)))} />
-            <Field label="Category" value={editing.category} onChange={(v) => onChange(projects.map((p) => (p.id === editing.id ? { ...p, category: v } : p)))} />
+            <div className="space-y-2">
+              <Field label="Danh mục (dùng cho nút lọc ở trang chủ)" value={editing.category} onChange={(v) => patch((p) => ({ ...p, category: v }))} />
+              <div className="flex flex-wrap gap-2">
+                {categories.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() =>
+                      patch((p) => ({ ...p, category: c, en: { ...(p.en ?? {}), category: categoryEn(c) || p.en?.category || "" } }))
+                    }
+                    className={cn(
+                      "px-3 py-1 rounded-full border text-xs cursor-pointer",
+                      editing.category === c ? "bg-white text-black border-white" : "border-white/15 text-white/60 hover:text-white"
+                    )}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[11px] text-white/35">Bấm chọn danh mục có sẵn để dự án vào đúng nhóm lọc. Gõ tên mới sẽ tạo thêm một nút lọc mới.</p>
+            </div>
             <Field label="Mô tả ngắn (trang chủ)" value={editing.description} onChange={(v) => onChange(projects.map((p) => (p.id === editing.id ? { ...p, description: v } : p)))} textarea />
             <Field label="Mô tả dài (trang chi tiết)" value={editing.longDescription} onChange={(v) => onChange(projects.map((p) => (p.id === editing.id ? { ...p, longDescription: v } : p)))} textarea />
             <div className="grid grid-cols-2 gap-3">
               <Field label="Location" value={editing.location} onChange={(v) => onChange(projects.map((p) => (p.id === editing.id ? { ...p, location: v } : p)))} />
               <Field label="Date" value={editing.date} onChange={(v) => onChange(projects.map((p) => (p.id === editing.id ? { ...p, date: v } : p)))} />
+            </div>
+            <div className="rounded-2xl border border-sky-300/20 bg-sky-300/5 p-4 space-y-3">
+              <p className="text-xs uppercase tracking-widest text-sky-100/80">Tiếng Anh (EN) — để trống ô nào thì ô đó hiện tiếng Việt</p>
+              <Field label="Tiêu đề (EN)" value={editing.en?.title ?? ""} onChange={(v) => patchEn("title", v)} />
+              <Field label="Subtitle (EN)" value={editing.en?.subtitle ?? ""} onChange={(v) => patchEn("subtitle", v)} />
+              <Field label="Danh mục (EN)" value={editing.en?.category ?? ""} onChange={(v) => patchEn("category", v)} />
+              <Field label="Mô tả ngắn (EN)" value={editing.en?.description ?? ""} onChange={(v) => patchEn("description", v)} textarea />
+              <Field label="Mô tả dài (EN)" value={editing.en?.longDescription ?? ""} onChange={(v) => patchEn("longDescription", v)} textarea />
+              <div className="grid grid-cols-2 gap-3">
+                <Field label="Location (EN)" value={editing.en?.location ?? ""} onChange={(v) => patchEn("location", v)} />
+                <Field label="Date (EN)" value={editing.en?.date ?? ""} onChange={(v) => patchEn("date", v)} />
+              </div>
             </div>
             <Field
               label="Folder ảnh (public/assets/projects/...)"
@@ -787,6 +828,31 @@ function ActivitiesAdmin({
             <Field label="Tiêu đề" value={editing.title} onChange={(v) => onChange(activities.map((a) => (a.id === editing.id ? { ...a, title: v } : a)))} />
             <Field label="Mô tả" value={editing.description} onChange={(v) => onChange(activities.map((a) => (a.id === editing.id ? { ...a, description: v } : a)))} textarea />
             <Field label="Nhãn gallery" value={editing.galleryLabel} onChange={(v) => onChange(activities.map((a) => (a.id === editing.id ? { ...a, galleryLabel: v } : a)))} />
+            <div className="rounded-2xl border border-sky-300/20 bg-sky-300/5 p-4 space-y-3">
+              <p className="text-xs uppercase tracking-widest text-sky-100/80">Tiếng Anh (EN) — để trống ô nào thì ô đó hiện tiếng Việt</p>
+              {(
+                [
+                  ["label", "Label (EN)", false],
+                  ["title", "Tiêu đề (EN)", false],
+                  ["description", "Mô tả (EN)", true],
+                  ["galleryLabel", "Nhãn gallery (EN)", false],
+                ] as [ActivityTextField, string, boolean][]
+              ).map(([field, label, textarea]) => (
+                <Field
+                  key={field}
+                  label={label}
+                  textarea={textarea}
+                  value={editing.en?.[field] ?? ""}
+                  onChange={(v) =>
+                    onChange(
+                      activities.map((a) =>
+                        a.id === editing.id ? { ...a, en: { ...(a.en ?? {}), [field]: v } } : a
+                      )
+                    )
+                  }
+                />
+              ))}
+            </div>
             <Field
               label="Folder ảnh"
               value={editing.folder}
@@ -1336,6 +1402,7 @@ function Field({
   value: string;
   onChange: (v: string) => void;
   textarea?: boolean;
+  key?: React.Key;
 }) {
   const cls =
     "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 outline-none focus:border-white/30 text-sm";

@@ -41,7 +41,7 @@ export const defaultContent: SiteContent = {
       title: "Vietnam Fintech & Regtech Immersion 2026",
       subtitle: "Australia - Vietnam Financial Immersion",
       role: "PROJECT MANAGER",
-      category: "Hợp tác Chính phủ (Australia)",
+      category: "Hợp tác Chính phủ",
       description:
         "Điều phối chuỗi sự kiện tại TP.HCM và Hà Nội, kết nối mạng lưới đối tác chuyên sâu và kiến tạo hạ tầng tài chính hiện đại.",
       longDescription:
@@ -58,7 +58,7 @@ export const defaultContent: SiteContent = {
       title: "Vietnam Market Deep-Dive Series",
       subtitle: "Austrade Market Entry Insights",
       role: "PROJECT COORDINATOR",
-      category: "Hợp tác Chính phủ (Australia)",
+      category: "Hợp tác Chính phủ",
       description:
         "Cung cấp cái nhìn thực tế về thị trường Việt Nam cho doanh nghiệp Australia, thúc đẩy kết nối giao thương bền vững.",
       longDescription:

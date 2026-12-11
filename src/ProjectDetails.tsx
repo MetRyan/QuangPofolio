@@ -38,7 +38,7 @@ export default function ProjectDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { content, ready } = useSiteContent();
-  const { t, tx } = useI18n();
+  const { t, tf } = useI18n();
 
   const project = id
     ? content.projects.find((p) => String(p.id) === id && !p.hidden) ??
@@ -96,26 +96,26 @@ export default function ProjectDetails() {
           <div className="space-y-6">
             <div className="flex items-center gap-4 animate-fade-rise">
               <span className="text-[10px] font-body tracking-[0.3em] uppercase text-white/40 px-3 py-1 border border-white/10 rounded-full">
-                {tx(project.role)}
+                {tf(project.role, project.en?.role)}
               </span>
             </div>
             <h1 className="font-display text-6xl md:text-8xl leading-[0.95] tracking-tight animate-fade-rise">
-              {tx(project.title)}
+              {tf(project.title, project.en?.title)}
             </h1>
           </div>
           <div className="animate-fade-rise-delay space-y-8 pb-4">
             <div className="flex flex-wrap gap-8 text-white/40 text-sm">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4" />
-                <span>{tx(project.location)}</span>
+                <span>{tf(project.location, project.en?.location)}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
-                <span>{tx(project.date)}</span>
+                <span>{tf(project.date, project.en?.date)}</span>
               </div>
             </div>
             <p className="text-white/60 text-xl leading-relaxed font-light whitespace-pre-line">
-              {tx(project.longDescription)}
+              {tf(project.longDescription, project.en?.longDescription)}
             </p>
           </div>
         </div>
@@ -124,7 +124,7 @@ export default function ProjectDetails() {
       <section className="px-8 pb-32 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-6">
           {images.map((img, i) => (
-            <ProjectImageCard key={img} img={img} title={tx(project.title)} i={i} delay={i * 0.05} />
+            <ProjectImageCard key={img} img={img} title={tf(project.title, project.en?.title)} i={i} delay={i * 0.05} />
           ))}
         </div>
       </section>

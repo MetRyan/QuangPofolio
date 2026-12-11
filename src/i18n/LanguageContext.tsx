@@ -11,6 +11,8 @@ interface LanguageContextValue {
   setLang: (lang: Lang) => void;
   t: (key: UiKey) => string;
   tx: (text: string | undefined | null) => string;
+  /** Vietnamese text + optional English text typed in /admin. */
+  tf: (vi: string | undefined | null, en?: string | null) => string;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -56,7 +58,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     [lang]
   );
 
-  const value = useMemo(() => ({ lang, setLang, t, tx }), [lang, setLang, t, tx]);
+  const tf = useCallback(
+    (vi: string | undefined | null, en?: string | null) => {
+      if (lang === "en" && en && en.trim()) return en;
+      return tx(vi);
+    },
+    [lang, tx]
+  );
+
+  const value = useMemo(() => ({ lang, setLang, t, tx, tf }), [lang, setLang, t, tx, tf]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
@@ -69,6 +79,7 @@ export function useI18n() {
       setLang: () => undefined,
       t: (key: UiKey) => UI[key].vi,
       tx: (text: string | undefined | null) => text ?? "",
+      tf: (vi: string | undefined | null) => vi ?? "",
     };
   }
   return ctx;

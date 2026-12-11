@@ -174,7 +174,7 @@ export const UI: Record<UiKey, { vi: string } & Partial<Record<Lang, string>>> =
 /** Phrase lookup for CMS/default Vietnamese copy. Falls back to original. */
 export const PHRASES: Record<string, Partial<Record<Lang, string>>> = {
   "Quy mô quốc gia": { en: "National scale", ko: "국가 규모", ja: "国家規模", zh: "国家级" },
-  "Hợp tác Chính phủ (Australia)": { en: "Government partnership (Australia)", ko: "정부 협력 (호주)", ja: "政府連携（オーストラリア）", zh: "政府合作（澳大利亚）" },
+  "Hợp tác Chính phủ": { en: "Government partnership", ko: "정부 협력", ja: "政府連携", zh: "政府合作" },
   "Hợp tác quốc tế": { en: "International cooperation", ko: "국제 협력", ja: "国際協力", zh: "国际合作" },
   "Kết nối đầu tư": { en: "Investment matching", ko: "투자 매칭", ja: "投資マッチング", zh: "投资对接" },
   "Lãnh đạo cộng đồng": { en: "Community leadership", ko: "커뮤니티 리더십", ja: "コミュニティ・リーダーシップ", zh: "社区领导" },

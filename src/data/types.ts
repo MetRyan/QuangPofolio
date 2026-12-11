@@ -1,3 +1,15 @@
+export type ProjectTextField =
+  | "title"
+  | "subtitle"
+  | "role"
+  | "category"
+  | "description"
+  | "longDescription"
+  | "location"
+  | "date";
+
+export type ActivityTextField = "label" | "title" | "description" | "galleryLabel";
+
 export interface ProjectContent {
   id: number;
   title: string;
@@ -15,6 +27,8 @@ export interface ProjectContent {
   /** Max numbered images 1.jpg..N.jpg */
   maxImages: number;
   hidden: boolean;
+  /** English version of the text fields (optional). Empty = show Vietnamese. */
+  en?: Partial<Record<ProjectTextField, string>>;
 }
 
 export interface CuratedMomentsContent {
@@ -35,6 +49,8 @@ export interface ActivityContent {
   folder: string;
   maxImages: number;
   hidden: boolean;
+  /** English version of the text fields (optional). Empty = show Vietnamese. */
+  en?: Partial<Record<ActivityTextField, string>>;
 }
 
 export interface EducationItem {

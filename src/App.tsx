@@ -24,6 +24,7 @@ import { curatedImageList, useSiteContent } from "./data/useSiteContent";
 
 // --- Types ---
 interface Project {
+  en?: ProjectContent["en"];
   id: number;
   title: string;
   subtitle: string;
@@ -564,7 +565,7 @@ const Home = ({
   beyondWorkspace: BeyondWorkspaceContent;
 }) => {
   const navigate = useNavigate();
-  const { t, tx } = useI18n();
+  const { t, tx, tf } = useI18n();
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const categories = Array.from(new Set(projects.map((p) => p.category).filter(Boolean)));
@@ -727,7 +728,7 @@ const Home = ({
                           : "border-white/15 text-white/60 hover:text-white hover:border-white/40"
                       )}
                     >
-                      {category ? tx(category) : t("projects.filterAll")}
+                      {category ? tf(category, projects.find((p) => p.category === category && p.en?.category)?.en?.category) : t("projects.filterAll")}
                       <span className={cn("ml-2", isActive ? "text-black/50" : "text-white/30")}>{count}</span>
                     </button>
                   );
@@ -761,13 +762,13 @@ const Home = ({
                           "text-[9px] tracking-[0.3em] uppercase mb-1",
                           activeProjectIndex === index ? "text-white/60" : "text-white/20"
                         )}>
-                          {tx(project.category)}
+                          {tf(project.category, project.en?.category)}
                         </p>
                         <h4 className={cn(
                           "font-display text-lg transition-colors leading-tight",
                           activeProjectIndex === index ? "text-white" : "text-white/40"
                         )}>
-                          {tx(project.title)}
+                          {tf(project.title, project.en?.title)}
                         </h4>
                       </div>
                     </div>
@@ -807,14 +808,14 @@ const Home = ({
                     <div className="space-y-6 max-w-2xl">
                       <div className="flex items-center gap-4">
                         <span className="text-[10px] font-body tracking-[0.3em] uppercase text-white/40 px-3 py-1 border border-white/10 rounded-full">
-                          {tx(activeProject.role)}
+                          {tf(activeProject.role, activeProject.en?.role)}
                         </span>
                       </div>
                       <h3 className="font-display text-4xl md:text-5xl text-white leading-[1.1]">
-                        {tx(activeProject.title)}
+                        {tf(activeProject.title, activeProject.en?.title)}
                       </h3>
                       <p className="text-white/60 text-lg leading-relaxed font-light">
-                        {tx(activeProject.description)}
+                        {tf(activeProject.description, activeProject.en?.description)}
                       </p>
                       <GlassButton variant="small" onClick={() => navigate(`/project/${activeProject.id}`)}>
                         {t("projects.viewDetails")}
@@ -940,18 +941,18 @@ const Home = ({
             {activities.filter((a) => !a.hidden).map((activity) => (
               <div key={activity.id} className="space-y-16 border-t border-white/5 pt-24 mt-24">
                 <div className="border-l-4 border-white/20 pl-6 space-y-4">
-                  <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">{tx(activity.label)}</span>
+                  <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">{tf(activity.label, activity.en?.label)}</span>
                   <h3 className="font-display text-3xl md:text-5xl text-white leading-tight">
-                    {tx(activity.title)}
+                    {tf(activity.title, activity.en?.title)}
                   </h3>
                   <p className="text-white/50 text-base max-w-4xl font-light leading-relaxed">
-                    {tx(activity.description)}
+                    {tf(activity.description, activity.en?.description)}
                   </p>
                 </div>
                 <ActivityGallery
                   folder={activity.folder}
                   maxImages={activity.maxImages}
-                  galleryLabel={tx(activity.galleryLabel)}
+                  galleryLabel={tf(activity.galleryLabel, activity.en?.galleryLabel)}
                 />
               </div>
             ))}
@@ -1031,6 +1032,7 @@ export default function App() {
       category: p.category,
       description: p.description,
       imageUrl: p.imageUrl,
+      en: p.en,
     }));
 
   if (!mounted || !ready) return null;
