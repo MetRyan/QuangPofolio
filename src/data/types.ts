@@ -27,8 +27,10 @@ export interface ProjectContent {
   /** Max numbered images 1.jpg..N.jpg */
   maxImages: number;
   hidden: boolean;
+  /** Organization / company the project was done at (e.g. "Startup Vietnam Foundation (SVF)") */
+  organization?: string;
   /** English version of the text fields (optional). Empty = show Vietnamese. */
-  en?: Partial<Record<ProjectTextField, string>>;
+  en?: Partial<Record<ProjectTextField | "organization", string>>;
 }
 
 export interface CuratedMomentsContent {
@@ -108,7 +110,35 @@ export interface BeyondWorkspaceContent {
   leadership: LeadershipContent;
 }
 
+export type AwardTextField = "title" | "issuer" | "description";
+
+export interface AwardItem {
+  id: string;
+  year: string;
+  title: string;
+  issuer: string;
+  description: string;
+  /** Folder under /assets/projects/ with 1.jpg, 2.jpg... (optional) */
+  folder: string;
+  maxImages: number;
+  hidden: boolean;
+  en?: Partial<Record<AwardTextField, string>>;
+}
+
+export interface SiteSettings {
+  /** Small tag next to the name in the top menu (e.g. "SVF"). Empty = hidden. */
+  brandTag: string;
+  heroBadgeLabel: string;
+  heroBadgeValue: string;
+  heroBadgeHidden: boolean;
+  /** How many activity cards to show before "See more" */
+  activitiesPreviewCount: number;
+  en?: Partial<Record<"heroBadgeLabel" | "heroBadgeValue", string>>;
+}
+
 export interface SiteContent {
+  site: SiteSettings;
+  awards: AwardItem[];
   projects: ProjectContent[];
   curatedMoments: CuratedMomentsContent;
   activities: ActivityContent[];

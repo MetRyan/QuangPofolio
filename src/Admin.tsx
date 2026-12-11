@@ -19,6 +19,9 @@ import type {
   AboutContent,
   ActivityContent,
   ActivityTextField,
+  AwardItem,
+  AwardTextField,
+  SiteSettings,
   ProjectTextField,
   BeyondWorkspaceContent,
   EducationItem,
@@ -43,7 +46,7 @@ import {
   useSiteContent,
 } from "./data/useSiteContent";
 
-type Tab = "projects" | "curated" | "activities" | "about" | "beyond";
+type Tab = "projects" | "curated" | "activities" | "awards" | "about" | "beyond" | "site";
 
 function moveItem<T>(list: T[], from: number, to: number): T[] {
   if (to < 0 || to >= list.length || from === to) return list;
@@ -367,8 +370,10 @@ export default function AdminPage() {
               ["projects", "1. Dự án Nổi bật"],
               ["curated", "2. Curated Moments"],
               ["activities", "3. Hoạt động khác"],
-              ["about", "4. Học vấn & KN"],
-              ["beyond", "5. Beyond Workspace"],
+              ["awards", "4. Giải thưởng"],
+              ["about", "5. Học vấn & KN"],
+              ["beyond", "6. Beyond Workspace"],
+              ["site", "7. Cài đặt chung"],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -412,6 +417,17 @@ export default function AdminPage() {
           />
         )}
 
+        {tab === "awards" && (
+          <AwardsAdmin
+            awards={content.awards}
+            editingId={editingId}
+            setEditingId={setEditingId}
+            onChange={(awards) => patch({ ...content, awards })}
+          />
+        )}
+
+        {tab === "site" && <SiteAdmin site={content.site} onChange={(site) => patch({ ...content, site })} />}
+
         {tab === "about" && (
           <AboutAdmin about={content.about} onChange={(about) => patch({ ...content, about })} />
         )}
@@ -423,6 +439,197 @@ export default function AdminPage() {
           />
         )}
       </div>
+    </div>
+  );
+}
+
+const emptyAward = (): AwardItem => ({
+  id: `award-${Date.now()}`,
+  year: String(new Date().getFullYear()),
+  title: "Giải thưởng mới",
+  issuer: "",
+  description: "",
+  folder: "",
+  maxImages: 0,
+  hidden: false,
+});
+
+function AwardsAdmin({
+  awards,
+  editingId,
+  setEditingId,
+  onChange,
+}: {
+  awards: AwardItem[];
+  editingId: number | string | null;
+  setEditingId: (id: number | string | null) => void;
+  onChange: (awards: AwardItem[]) => void;
+}) {
+  const editing = awards.find((a) => a.id === editingId) ?? null;
+  const patch = (fn: (a: AwardItem) => AwardItem) =>
+    onChange(awards.map((a) => (editing && a.id === editing.id ? fn(a) : a)));
+  const patchEn = (field: AwardTextField, v: string) =>
+    patch((a) => ({ ...a, en: { ...(a.en ?? {}), [field]: v } }));
+
+  return (
+    <div className="grid lg:grid-cols-2 gap-8">
+      <div className="space-y-4">
+        <div className="flex justify-between items-center">
+          <h2 className="font-display text-2xl">Giải thưởng & Ghi nhận</h2>
+          <button
+            onClick={() => {
+              const a = emptyAward();
+              onChange([a, ...awards]);
+              setEditingId(a.id);
+            }}
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-white text-black text-sm cursor-pointer"
+          >
+            <Plus size={14} /> Thêm giải thưởng
+          </button>
+        </div>
+        <p className="text-xs text-white/40">
+          Mỗi giải hiện thành một dòng gọn trong mục "Giải thưởng &amp; Ghi nhận" (dưới phần Kinh nghiệm). Mục tự ẩn khi chưa có giải nào.
+        </p>
+        <div className="space-y-2">
+          {awards.map((a, index) => (
+            <div
+              key={a.id}
+              className={cn(
+                "rounded-2xl border p-4 flex gap-3 items-start",
+                a.hidden ? "border-white/5 opacity-50" : "border-white/10",
+                editingId === a.id && "ring-1 ring-white/40"
+              )}
+            >
+              <div className="flex flex-col gap-0.5">
+                <button
+                  title="Đưa lên"
+                  disabled={index === 0}
+                  onClick={() => onChange(moveItem(awards, index, index - 1))}
+                  className="w-7 h-7 rounded-md border border-white/10 flex items-center justify-center hover:bg-white/10 disabled:opacity-20 cursor-pointer"
+                >
+                  <ChevronUp size={14} />
+                </button>
+                <button
+                  title="Đưa xuống"
+                  disabled={index === awards.length - 1}
+                  onClick={() => onChange(moveItem(awards, index, index + 1))}
+                  className="w-7 h-7 rounded-md border border-white/10 flex items-center justify-center hover:bg-white/10 disabled:opacity-20 cursor-pointer"
+                >
+                  <ChevronDown size={14} />
+                </button>
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[10px] uppercase tracking-widest text-white/30">{a.year}</p>
+                <p className="font-display text-lg truncate">{a.title}</p>
+                <p className="text-xs text-white/40 truncate">{a.issuer}</p>
+              </div>
+              <div className="flex gap-1">
+                <button
+                  title={a.hidden ? "Hiện" : "Ẩn"}
+                  onClick={() => onChange(awards.map((x) => (x.id === a.id ? { ...x, hidden: !x.hidden } : x)))}
+                  className="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 cursor-pointer"
+                >
+                  {a.hidden ? <EyeOff size={14} /> : <Eye size={14} />}
+                </button>
+                <button
+                  onClick={() => setEditingId(a.id)}
+                  className="px-3 h-9 rounded-full border border-white/10 text-xs hover:bg-white/5 cursor-pointer"
+                >
+                  Sửa
+                </button>
+                <button
+                  onClick={() => {
+                    if (confirm(`Xóa "${a.title}"?`)) {
+                      onChange(awards.filter((x) => x.id !== a.id));
+                      if (editingId === a.id) setEditingId(null);
+                    }
+                  }}
+                  className="w-9 h-9 rounded-full border border-red-500/30 text-red-300 flex items-center justify-center hover:bg-red-500/10 cursor-pointer"
+                >
+                  <Trash2 size={14} />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="liquid-glass rounded-[2rem] border border-white/10 p-6 space-y-4 sticky top-24 self-start">
+        {editing ? (
+          <>
+            <h3 className="font-display text-xl">Chỉnh sửa giải thưởng</h3>
+            <Field label="Năm" value={editing.year} onChange={(v) => patch((a) => ({ ...a, year: v }))} />
+            <Field label="Tên giải" value={editing.title} onChange={(v) => patch((a) => ({ ...a, title: v }))} />
+            <Field label="Đơn vị trao / ghi nhận" value={editing.issuer} onChange={(v) => patch((a) => ({ ...a, issuer: v }))} />
+            <Field label="Mô tả" value={editing.description} textarea onChange={(v) => patch((a) => ({ ...a, description: v }))} />
+            <div className="rounded-2xl border border-sky-300/20 bg-sky-300/5 p-4 space-y-3">
+              <p className="text-xs uppercase tracking-widest text-sky-100/80">
+                Tiếng Anh (EN) — để trống ô nào thì ô đó hiện tiếng Việt
+              </p>
+              <Field label="Tên giải (EN)" value={editing.en?.title ?? ""} onChange={(v) => patchEn("title", v)} />
+              <Field label="Đơn vị trao (EN)" value={editing.en?.issuer ?? ""} onChange={(v) => patchEn("issuer", v)} />
+              <Field label="Mô tả (EN)" value={editing.en?.description ?? ""} textarea onChange={(v) => patchEn("description", v)} />
+            </div>
+            <Field
+              label="Folder ảnh (public/assets/projects/... — để trống nếu không có ảnh)"
+              value={editing.folder}
+              onChange={(v) => patch((a) => ({ ...a, folder: v }))}
+            />
+            <Field
+              label="Số ảnh nhỏ hiển thị (0–3)"
+              value={String(editing.maxImages)}
+              onChange={(v) => patch((a) => ({ ...a, maxImages: Math.max(0, Math.min(3, Number(v) || 0)) }))}
+            />
+          </>
+        ) : (
+          <p className="text-white/40 text-sm">Chọn một giải thưởng để sửa, hoặc thêm mới.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SiteAdmin({ site, onChange }: { site: SiteSettings; onChange: (site: SiteSettings) => void }) {
+  return (
+    <div className="max-w-2xl liquid-glass rounded-[2rem] border border-white/10 p-6 space-y-5">
+      <h2 className="font-display text-2xl">Cài đặt chung</h2>
+      <Field
+        label="Chữ nhỏ cạnh tên trên menu (vd: SVF, tên công ty — để trống để ẩn)"
+        value={site.brandTag}
+        onChange={(v) => onChange({ ...site, brandTag: v })}
+      />
+      <div className="rounded-2xl border border-white/10 p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <p className="text-xs uppercase tracking-widest text-white/50">Ô nhỏ trên ảnh đại diện</p>
+          <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={!site.heroBadgeHidden}
+              onChange={(e) => onChange({ ...site, heroBadgeHidden: !e.target.checked })}
+            />
+            Hiện
+          </label>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Dòng nhỏ" value={site.heroBadgeLabel} onChange={(v) => onChange({ ...site, heroBadgeLabel: v })} />
+          <Field label="Dòng lớn" value={site.heroBadgeValue} onChange={(v) => onChange({ ...site, heroBadgeValue: v })} />
+          <Field
+            label="Dòng nhỏ (EN)"
+            value={site.en?.heroBadgeLabel ?? ""}
+            onChange={(v) => onChange({ ...site, en: { ...(site.en ?? {}), heroBadgeLabel: v } })}
+          />
+          <Field
+            label="Dòng lớn (EN)"
+            value={site.en?.heroBadgeValue ?? ""}
+            onChange={(v) => onChange({ ...site, en: { ...(site.en ?? {}), heroBadgeValue: v } })}
+          />
+        </div>
+      </div>
+      <Field
+        label="Số hoạt động hiện ở trang chủ trước nút 'Xem thêm'"
+        value={String(site.activitiesPreviewCount)}
+        onChange={(v) => onChange({ ...site, activitiesPreviewCount: Math.max(1, Number(v) || 6) })}
+      />
     </div>
   );
 }
@@ -440,6 +647,7 @@ function ProjectsAdmin({
 }) {
   const editing = projects.find((p) => p.id === editingId) ?? null;
   const categories = Array.from(new Set(projects.map((p) => p.category).filter(Boolean)));
+  const organizations = Array.from(new Set(projects.map((p) => p.organization ?? "").filter(Boolean)));
   const categoryEn = (category: string) =>
     projects.find((p) => p.category === category && p.en?.category)?.en?.category ?? "";
   const patch = (fn: (p: ProjectContent) => ProjectContent) =>
@@ -558,6 +766,25 @@ function ProjectsAdmin({
               </div>
               <p className="text-[11px] text-white/35">Bấm chọn danh mục có sẵn để dự án vào đúng nhóm lọc. Gõ tên mới sẽ tạo thêm một nút lọc mới.</p>
             </div>
+            <div className="space-y-2">
+              <Field label="Đơn vị / Tổ chức (nơi bạn làm dự án)" value={editing.organization ?? ""} onChange={(v) => patch((p) => ({ ...p, organization: v }))} />
+              <div className="flex flex-wrap gap-2">
+                {organizations.map((o) => (
+                  <button
+                    key={o}
+                    type="button"
+                    onClick={() => patch((p) => ({ ...p, organization: o }))}
+                    className={cn(
+                      "px-3 py-1 rounded-full border text-xs cursor-pointer",
+                      editing.organization === o ? "bg-white text-black border-white" : "border-white/15 text-white/60 hover:text-white"
+                    )}
+                  >
+                    {o}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[11px] text-white/35">Khi có từ 2 đơn vị trở lên, trang chủ tự hiện thêm hàng nút lọc theo đơn vị.</p>
+            </div>
             <Field label="Mô tả ngắn (trang chủ)" value={editing.description} onChange={(v) => onChange(projects.map((p) => (p.id === editing.id ? { ...p, description: v } : p)))} textarea />
             <Field label="Mô tả dài (trang chi tiết)" value={editing.longDescription} onChange={(v) => onChange(projects.map((p) => (p.id === editing.id ? { ...p, longDescription: v } : p)))} textarea />
             <div className="grid grid-cols-2 gap-3">
@@ -569,6 +796,7 @@ function ProjectsAdmin({
               <Field label="Tiêu đề (EN)" value={editing.en?.title ?? ""} onChange={(v) => patchEn("title", v)} />
               <Field label="Subtitle (EN)" value={editing.en?.subtitle ?? ""} onChange={(v) => patchEn("subtitle", v)} />
               <Field label="Danh mục (EN)" value={editing.en?.category ?? ""} onChange={(v) => patchEn("category", v)} />
+              <Field label="Đơn vị (EN)" value={editing.en?.organization ?? ""} onChange={(v) => patch((p) => ({ ...p, en: { ...(p.en ?? {}), organization: v } }))} />
               <Field label="Mô tả ngắn (EN)" value={editing.en?.description ?? ""} onChange={(v) => patchEn("description", v)} textarea />
               <Field label="Mô tả dài (EN)" value={editing.en?.longDescription ?? ""} onChange={(v) => patchEn("longDescription", v)} textarea />
               <div className="grid grid-cols-2 gap-3">

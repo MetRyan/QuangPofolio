@@ -44,10 +44,26 @@ export type UiKey =
   | "chat.greeting"
   | "chat.placeholder"
   | "projects.filterAll"
+  | "projects.filterOrg"
+  | "activities.label"
+  | "activities.title"
+  | "activities.more"
+  | "activities.less"
+  | "activities.viewDetails"
+  | "awards.titleMain"
+  | "awards.titleEm"
   | "contact.follow";
 
 export const UI: Record<UiKey, { vi: string } & Partial<Record<Lang, string>>> = {
   "projects.filterAll": { vi: "Tất cả", en: "All" },
+  "projects.filterOrg": { vi: "Đơn vị", en: "Organization" },
+  "activities.label": { vi: "Hoạt động & Sự kiện", en: "Activities & Events" },
+  "activities.title": { vi: "Hành trình & Dấu ấn", en: "Journeys & Highlights" },
+  "activities.more": { vi: "Xem thêm", en: "See more" },
+  "activities.less": { vi: "Thu gọn", en: "Show less" },
+  "activities.viewDetails": { vi: "Xem chi tiết", en: "View details" },
+  "awards.titleMain": { vi: "Giải thưởng &", en: "Awards &" },
+  "awards.titleEm": { vi: "Ghi nhận", en: "Recognition" },
   "contact.follow": { vi: "Kết nối với tôi", en: "Connect with me" },
   "nav.home": { vi: "Trang chủ", en: "Home", ko: "홈", ja: "ホーム", zh: "首页" },
   "nav.projects": { vi: "Dự án", en: "Projects", ko: "프로젝트", ja: "プロジェクト", zh: "项目" },

@@ -1,4 +1,28 @@
 {
+  "site": {
+    "brandTag": "SVF",
+    "heroBadgeLabel": "Active Project",
+    "heroBadgeValue": "Fintech Hub 2026",
+    "heroBadgeHidden": false,
+    "activitiesPreviewCount": 6
+  },
+  "awards": [
+    {
+      "id": "award-svf-contribution-2026",
+      "year": "2026",
+      "title": "Đóng góp của năm (Contribution of the Year)",
+      "issuer": "Startup Vietnam Foundation (SVF) · Giải thưởng cá nhân toàn hệ sinh thái SVF · i.Value · Transform Edu · The Gift",
+      "description": "Vinh danh những đóng góp nổi bật cho hệ sinh thái qua điều phối dự án, phát triển đối tác và các sáng kiến tổ chức, ghi nhận sự tận tâm, cam kết và những đóng góp ý nghĩa sau một năm làm việc tại SVF.",
+      "folder": "award_svf_2026",
+      "maxImages": 2,
+      "hidden": false,
+      "en": {
+        "title": "Award – Contribution of the Year",
+        "issuer": "Startup Vietnam Foundation (SVF) · Individual Recognition – Ecosystem-wide Award, recognized across SVF · i.Value · Transform Edu · The Gift",
+        "description": "Recognized for outstanding contributions to the ecosystem through project coordination, partnership development and organizational initiatives, and for outstanding dedication, commitment and meaningful contributions after one year of working at SVF."
+      }
+    }
+  ],
   "projects": [
     {
       "id": 11,
@@ -21,7 +45,8 @@
         "description": "The PoC Field Trip brought 3 Korean tech startups to Vietnam to meet investors, experts and partners, paving the way for real-world proof-of-concept (PoC) projects.",
         "longDescription": "K-WATER 2026 | LOOKING BACK AT THE POC FIELD TRIP: CONNECTING KOREAN TECHNOLOGY, EXPANDING OPPORTUNITIES IN VIETNAM.\n\nAs part of the 2026 K-water Startup Market Discovery & PoC Program — sponsored by K-water and co-delivered by AndOne and Startup Vietnam Foundation (SVF) — three Korean tech startups, GEOBOT, Heat Solutions and EgisNet, spent three days (27–29 October 2026) in Ho Chi Minh City. The program featured a Mini Demo-Day before a panel of experts and investors, in-person PoC meetings with partner companies, and a session on Vietnam's startup ecosystem — opening the door for Korean technology to be piloted and adopted in the Vietnamese market.",
         "location": "Ho Chi Minh City, Vietnam"
-      }
+      },
+      "organization": "Startup Vietnam Foundation (SVF)"
     },
     {
       "id": 8,
@@ -41,7 +66,8 @@
         "category": "National scale",
         "description": "Building an open, high-quality Vietnamese language dataset to accelerate AI research and applications in Vietnam.",
         "longDescription": "On the morning of 1 October at NIC (Hoa Lac), National Innovation Day 2025 opened in the presence of Government leaders. The highlight was ViGen — a collaboration between NIC, Meta and AI for Vietnam to build an open, high-quality Vietnamese language dataset.\n\nViGen is more than an AI resource: it is a strategy to help Vietnam master technology, diversify its domestic AI ecosystem and assert its national digital capability under the motto 'Bringing Vietnamese identity into AI'. Meta committed to opening up AI tools so the community can create together, empowering every individual so that no one is left behind."
-      }
+      },
+      "organization": "Startup Vietnam Foundation (SVF)"
     },
     {
       "id": 4,
@@ -62,7 +88,8 @@
         "category": "National scale",
         "description": "Honoring the Top 3 of the TECHFEST 2024 National Innovative Startup Talent Competition at the Opening Ceremony, attended by the Prime Minister.",
         "longDescription": "In Hai Phong, Prime Minister Pham Minh Chinh attended the opening ceremony of TECHFEST 2024, themed “Joining hands to develop Vietnam's innovative startup ecosystem”. The top 3 teams were honored and took on the mission of inspiring others about the role of innovation in a new era."
-      }
+      },
+      "organization": "Startup Vietnam Foundation (SVF)"
     },
     {
       "id": 1,
@@ -83,7 +110,8 @@
         "description": "Coordinated a series of events in Ho Chi Minh City and Hanoi, connecting specialist partner networks and building modern financial infrastructure.",
         "longDescription": "The Vietnam Fintech & Regtech Immersion Program 2026 marked an important milestone in Australia–Vietnam financial cooperation. The program focused on shaping the strategic vision and key infrastructure for the Vietnam International Financial Centre in Ho Chi Minh City (VIFC-HCMC), while promoting policy dialogue and specialist partner networking in Hanoi.",
         "location": "Ho Chi Minh City & Hanoi, Vietnam"
-      }
+      },
+      "organization": "Startup Vietnam Foundation (SVF)"
     },
     {
       "id": 5,
@@ -103,7 +131,8 @@
         "category": "Government partnership",
         "description": "Giving Australian businesses practical insight into the Vietnamese market and fostering sustainable trade connections.",
         "longDescription": "A project with Austrade to give Australian businesses a practical view of the Vietnamese market. I was responsible for coordinating logistics, preparing event materials and making sure Austrade representatives were fully prepared, building lasting trade connections between the two countries."
-      }
+      },
+      "organization": "Startup Vietnam Foundation (SVF)"
     },
     {
       "id": 2,
@@ -124,7 +153,8 @@
         "description": "A three-month international program connecting Vietnamese and Korean students around green biotechnology and circular-economy solutions.",
         "longDescription": "Over more than three months, Vietnamese and Korean students worked together on challenges such as climate change and the circular economy. The Pitching & Demo Day honored the top 3 projects: DO YOUR BEST AND PREPARE WELL, BIODA and AKESIO. It was a space for academic dialogue and sustainable real-world application.",
         "location": "Ho Chi Minh City, Vietnam"
-      }
+      },
+      "organization": "Startup Vietnam Foundation (SVF)"
     },
     {
       "id": 10,
@@ -145,7 +175,8 @@
         "category": "International cooperation",
         "description": "Days 2 & 3 in Daejeon: exploring ETRI, a Smart Farm, Fparma6 and KIT — and preparing to pitch GreenBio solutions for the Vietnamese market.",
         "longDescription": "After the first day at Chungnam National University (CNU), the “GreenBio Global Idea Connect Workshop 2026” continued with two days of visits to research institutes, a smart-farming model and GreenBio companies in Daejeon.\n\nWhile day one opened with knowledge about green biology and smart agriculture, days 2 and 3 gave the teams more data and hands-on experience to keep developing, refining and preparing their ideas before the pitching session.\n\nDAY 2 | EXPLORING GREENBIO TECHNOLOGY AND INFRASTRUCTURE\n\nVisit to the Electronics and Telecommunications Research Institute (ETRI): ETRI is a Korean government-funded research institute specializing in information, communications and electronics technology. There, students learned about advanced technologies and solutions that are developed and applied in practice.\n\nDaejeon Farm — the Smart Farm at Boramae Park: Near Boramae Park, a seemingly forgotten underground tunnel has been reborn as a modern smart farm. Students were introduced to how the smart-farming model operates and to the technologies used for irrigation, fertilizer delivery and artificial lighting.\n\nFparma6 — a green biotechnology company in Daejeon: The teams learned about Fparma6's operations, gaining insight into how solutions and products in this field are developed and applied in the real world.\n\nIdea refinement workshop: After the visits, student teams were paired with mentors, consolidated their insights and received feedback to keep refining solutions for the Vietnamese market.\n\nDAY 3 | UNDERSTANDING THE RESEARCH PROCESS AND SHARING KOREA–VIETNAM EXPERIENCE\n\nVisit to the Korea Institute of Toxicology (KIT): For nearly 20 years, KIT has led toxicity research in Korea and internationally. Students joined a sharing session with researchers, toured the facilities and learned about the research, processing and testing required before medical and health products can be used.\n\nLecture “GreenBio trends and Korea–Vietnam collaboration cases”: The session covered global green-biotech trends and Korea–Vietnam case studies, helping students understand how Korean companies bring solutions to Vietnam and what to consider when developing solutions for a new market.\n\nIdea refinement workshop — pitching preparation: Drawing on two days of knowledge and experience, the teams focused on building their presentations. On 14/08/2026, 6 teams pitched to 3 expert judges (10-minute pitch + 5-minute Q&A); the 2 best teams received follow-up advisory support."
-      }
+      },
+      "organization": "Startup Vietnam Foundation (SVF)"
     },
     {
       "id": 3,
@@ -165,7 +196,8 @@
         "category": "International cooperation",
         "description": "A 72-hour hands-on journey helping Korean and Vietnamese students localize startup ideas through market research and expert connections.",
         "longDescription": "The Startup Field Trip centred on a 'Global Mindset - Local Action' approach. Korean and Vietnamese students went through three stages: activating strategic thinking, immersing themselves in the real market (Field Trip), and pitching localized business models such as Smart Farm, Space Mate and AI Healthcare."
-      }
+      },
+      "organization": "Startup Vietnam Foundation (SVF)"
     },
     {
       "id": 7,
@@ -185,7 +217,8 @@
         "category": "International cooperation",
         "description": "Connecting the Vietnamese and Finnish innovation ecosystems, opening Nordic and EU market opportunities for Vietnamese startups.",
         "longDescription": "Startups Meet Finland created a meeting space between the Vietnamese and Finnish startup ecosystems. A Private Session with 1:1 matching let outstanding startups connect directly with Business Finland and leading Nordic organizations to discuss strategies for expanding into the EU market."
-      }
+      },
+      "organization": "Startup Vietnam Foundation (SVF)"
     },
     {
       "id": 6,
@@ -205,7 +238,8 @@
         "category": "Investment matching",
         "description": "A strategic bridge for M&A and fundraising deals between Vietnamese companies and Japanese investors.",
         "longDescription": "Co-organized by NIC, SVF and SiteCatcher, the program brought together 20 Vietnamese companies and 6 Japanese investors. It focused on promoting M&A, market expansion and mutual understanding through direct, in-depth matching sessions."
-      }
+      },
+      "organization": "Startup Vietnam Foundation (SVF)"
     },
     {
       "id": 9,
@@ -226,7 +260,8 @@
         "category": "Community leadership",
         "longDescription": "Awakened Leaders, Awakened CEO & YTP HCM is a series of leadership programs serving the business and startup community, with training sessions and transformative talks that unlock the potential of executives:\n\n1. NATIONAL CULTURE & BUSINESS - STORYTELLING: An inspiring session with Teacher Nguyen Tran Quang on storytelling that moves people and ignites brands, together with Teacher Pham Duy Hieu, who tells stories with kindness and humanity. The key message: 'Live a life worth telling, and tell it with all your sincerity.' Tell what you believe, to inspire, to connect and to lead.\n\n2. DESIGN YOU – DESIGN YOUR BUSINESS: A journey to build a personal identity and shape your business from who you are, designed for entrepreneurs, business owners and leaders to understand themselves, resolve inner conflicts and reach 'inner freedom' — the core foundation of Awakened Leadership.\n\n3. THE ESSENCE OF EASTERN LEADERSHIP: Connecting the essence, wisdom and national identity preserved across generations with the modern context, spreading Vietnamese pride and an enduring cultural spirit to new places.",
         "location": "Ho Chi Minh City & Da Nang, Vietnam"
-      }
+      },
+      "organization": ""
     }
   ],
   "curatedMoments": {
@@ -237,22 +272,6 @@
     "hiddenImages": []
   },
   "activities": [
-    {
-      "id": "activity-award-svf-2026",
-      "label": "Giải thưởng – Đóng góp của năm, SVF",
-      "title": "Contribution of the Year 2026 – Startup Vietnam Foundation (SVF)",
-      "description": "Giải thưởng cá nhân toàn hệ sinh thái 2026, được ghi nhận bởi SVF · i.Value · Transform Edu · The Gift — vinh danh những đóng góp nổi bật cho hệ sinh thái qua điều phối dự án, phát triển đối tác và các sáng kiến tổ chức tại Startup Vietnam Foundation (SVF). Giải thưởng ghi nhận sự tận tâm, cam kết và những đóng góp ý nghĩa sau một năm làm việc tại SVF.",
-      "galleryLabel": "Khoảnh khắc nhận giải",
-      "folder": "award_svf_2026",
-      "maxImages": 2,
-      "hidden": false,
-      "en": {
-        "label": "Award – Contribution of the Year, SVF",
-        "title": "Contribution of the Year 2026 – Startup Vietnam Foundation (SVF)",
-        "description": "Individual Recognition – Ecosystem-wide Award 2026, recognized across SVF · i.Value · Transform Edu · The Gift. Recognized for outstanding contributions to the ecosystem through project coordination, partnership development and organizational initiatives at Startup Vietnam Foundation (SVF). Awarded in recognition of outstanding dedication, commitment and meaningful contributions to the ecosystem after one year of working at SVF.",
-        "galleryLabel": "Award moments"
-      }
-    },
     {
       "id": "activity-1790615093014",
       "label": "HÀNH TRÌNH TẠI THƯỢNG HẢI & TÔ CHÂU: HÀNH TRÌNH CHUYỂN HÓA ",

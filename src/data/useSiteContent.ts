@@ -4,6 +4,8 @@ import { ADMIN_AUTH_KEY, CONTENT_STORAGE_KEY, type SiteContent } from "./types";
 
 function deepMergeContent(base: SiteContent, override: Partial<SiteContent>): SiteContent {
   return {
+    site: { ...base.site, ...(override.site ?? {}) },
+    awards: override.awards ?? base.awards,
     projects: override.projects ?? base.projects,
     curatedMoments: { ...base.curatedMoments, ...(override.curatedMoments ?? {}) },
     activities: override.activities ?? base.activities,

@@ -1,6 +1,14 @@
 import type { SiteContent } from "./types";
 
 export const defaultContent: SiteContent = {
+  site: {
+    brandTag: "SVF",
+    heroBadgeLabel: "Active Project",
+    heroBadgeValue: "Fintech Hub 2026",
+    heroBadgeHidden: false,
+    activitiesPreviewCount: 6,
+  },
+  awards: [],
   projects: [
     {
       id: 8,

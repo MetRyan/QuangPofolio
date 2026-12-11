@@ -9,6 +9,7 @@ import { ChevronLeft, ChevronRight, ExternalLink, Mail, MapPin } from "lucide-re
 import { cn } from "@/src/lib/utils";
 import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
 import ProjectDetailsPage from "./ProjectDetails";
+import ActivityDetailsPage from "./ActivityDetails";
 import AdminPage from "./Admin";
 import { ChatAssistant } from "./components/ChatAssistant";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
@@ -19,12 +20,15 @@ import type {
   CuratedMomentsContent,
   AboutContent,
   ProjectContent,
+  AwardItem,
+  SiteSettings,
 } from "./data/types";
 import { curatedImageList, useSiteContent } from "./data/useSiteContent";
 
 // --- Types ---
 interface Project {
   en?: ProjectContent["en"];
+  organization?: string;
   id: number;
   title: string;
   subtitle: string;
@@ -353,6 +357,81 @@ const FeatureImage = ({ imgUrl, idx }: { imgUrl: string; idx: number; key?: Reac
   );
 };
 
+const ActivityCard = ({
+  activity,
+  onOpen,
+}: {
+  activity: ActivityContent;
+  onOpen: () => void;
+  key?: React.Key;
+}) => {
+  const { t, tf } = useI18n();
+  const [noCover, setNoCover] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group text-left rounded-[2rem] overflow-hidden border border-white/10 bg-white/[0.02] hover:border-white/30 transition-all cursor-pointer flex flex-col"
+    >
+      <div className="relative aspect-[4/3] overflow-hidden bg-zinc-950">
+        {!noCover && (
+          <img
+            src={`/assets/projects/${activity.folder}/1.jpg`}
+            alt={tf(activity.title, activity.en?.title)}
+            loading="lazy"
+            className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+            onError={() => setNoCover(true)}
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+      </div>
+      <div className="p-6 space-y-3 flex-1 flex flex-col">
+        <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-white/40 line-clamp-2">
+          {tf(activity.label, activity.en?.label)}
+        </p>
+        <h4 className="font-display text-xl text-white leading-snug line-clamp-3">
+          {tf(activity.title, activity.en?.title)}
+        </h4>
+        <span className="mt-auto pt-2 text-xs text-white/40 group-hover:text-white transition-colors">
+          {t("activities.viewDetails")} →
+        </span>
+      </div>
+    </button>
+  );
+};
+
+const AwardRow = ({ award }: { award: AwardItem; key?: React.Key }) => {
+  const { tf } = useI18n();
+  const images = Array.from({ length: Math.min(award.maxImages || 0, 3) }, (_, i) => `/assets/projects/${award.folder}/${i + 1}.jpg`);
+  return (
+    <div className="grid md:grid-cols-[120px_1fr_auto] gap-6 py-8 items-start">
+      <p className="font-display text-4xl text-white/30">{award.year}</p>
+      <div className="space-y-2 max-w-2xl">
+        <h4 className="font-display text-2xl md:text-3xl text-white">{tf(award.title, award.en?.title)}</h4>
+        <p className="text-xs uppercase tracking-widest text-white/40 leading-relaxed">{tf(award.issuer, award.en?.issuer)}</p>
+        <p className="text-white/60 leading-relaxed">{tf(award.description, award.en?.description)}</p>
+      </div>
+      {award.folder && images.length > 0 && (
+        <div className="flex gap-3">
+          {images.map((src, i) => (
+            <AwardThumb key={src} src={src} alt={`${award.title} ${i + 1}`} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const AwardThumb = ({ src, alt }: { src: string; alt: string; key?: React.Key }) => {
+  const [hidden, setHidden] = useState(false);
+  if (hidden) return null;
+  return (
+    <a href={src} target="_blank" rel="noopener noreferrer" className="block w-32 h-24 md:w-40 md:h-28 rounded-2xl overflow-hidden border border-white/10 hover:border-white/40 transition-all">
+      <img src={src} alt={alt} loading="lazy" className="w-full h-full object-cover" onError={() => setHidden(true)} />
+    </a>
+  );
+};
+
 const ActivityGallery = ({
   folder,
   maxImages,
@@ -491,7 +570,20 @@ const GlassButton = ({
   </button>
 );
 
-const TiltCard = ({ children, className, image, title }: { children?: React.ReactNode; className?: string; image?: string; title?: string }) => {
+const TiltCard = ({
+  children,
+  className,
+  image,
+  title,
+  badge,
+}: {
+  children?: React.ReactNode;
+  className?: string;
+  image?: string;
+  title?: string;
+  /** Small floating label (only used on the hero portrait) */
+  badge?: { label: string; value: string };
+}) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -500,6 +592,8 @@ const TiltCard = ({ children, className, image, title }: { children?: React.Reac
 
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["20deg", "-20deg"]);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-20deg", "20deg"]);
+  const badgeX = useTransform(mouseXSpring, [-0.5, 0.5], ["-20px", "20px"]);
+  const badgeY = useTransform(mouseYSpring, [-0.5, 0.5], ["-20px", "20px"]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -566,17 +660,19 @@ const TiltCard = ({ children, className, image, title }: { children?: React.Reac
          <div className="w-10 h-10 rounded-full border-2 border-white/40 border-dashed animate-spin-slow" />
       </motion.div>
 
-      <motion.div 
-        style={{ 
-          transform: "translateZ(40px)",
-          x: useTransform(mouseXSpring, [-0.5, 0.5], ["-20px", "20px"]),
-          y: useTransform(mouseYSpring, [-0.5, 0.5], ["-20px", "20px"])
-        }}
-        className="absolute -bottom-8 -left-8 px-6 py-4 liquid-glass rounded-xl backdrop-blur-2xl border border-white/10 z-20 pointer-events-none"
-      >
-         <p className="text-[10px] uppercase tracking-widest text-white/40">Active Project</p>
-         <p className="text-sm font-display">Fintech Hub 2026</p>
-      </motion.div>
+      {badge && (badge.label || badge.value) && (
+        <motion.div
+          style={{
+            transform: "translateZ(40px)",
+            x: badgeX,
+            y: badgeY,
+          }}
+          className="absolute -bottom-8 -left-8 px-6 py-4 liquid-glass rounded-xl backdrop-blur-2xl border border-white/10 z-20 pointer-events-none"
+        >
+          <p className="text-[10px] uppercase tracking-widest text-white/40">{badge.label}</p>
+          <p className="text-sm font-display">{badge.value}</p>
+        </motion.div>
+      )}
     </motion.div>
   );
 };
@@ -587,7 +683,11 @@ const Home = ({
   activities,
   about,
   beyondWorkspace,
+  site,
+  awards,
 }: {
+  site: SiteSettings;
+  awards: AwardItem[];
   projects: Project[];
   curated: CuratedMomentsContent;
   activities: ActivityContent[];
@@ -598,14 +698,25 @@ const Home = ({
   const { t, tx, tf } = useI18n();
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [activeOrg, setActiveOrg] = useState<string | null>(null);
+  const [showAllActivities, setShowAllActivities] = useState(false);
   const categories = Array.from(new Set(projects.map((p) => p.category).filter(Boolean)));
-  const visibleProjects = activeCategory
-    ? projects.filter((p) => p.category === activeCategory)
-    : projects;
+  const organizations = Array.from(new Set(projects.map((p) => p.organization ?? "").filter(Boolean)));
+  const visibleProjects = projects.filter(
+    (p) => (!activeCategory || p.category === activeCategory) && (!activeOrg || p.organization === activeOrg)
+  );
+  const visibleActivities = activities.filter((a) => !a.hidden);
+  const previewCount = Math.max(1, site.activitiesPreviewCount || 6);
+  const shownActivities = showAllActivities ? visibleActivities : visibleActivities.slice(0, previewCount);
+  const visibleAwards = awards.filter((a) => !a.hidden);
   const activeProject = visibleProjects[activeProjectIndex] ?? visibleProjects[0];
 
   const selectCategory = (category: string | null) => {
     setActiveCategory(category);
+    setActiveProjectIndex(0);
+  };
+  const selectOrg = (org: string | null) => {
+    setActiveOrg(org);
     setActiveProjectIndex(0);
   };
 
@@ -643,7 +754,7 @@ const Home = ({
       <div className="relative z-10">
         <nav className="flex flex-row justify-between items-center px-8 py-6 max-w-7xl mx-auto gap-4">
           <div className="font-display text-3xl tracking-tight text-white flex items-baseline gap-1 shrink-0">
-            Nhật Quang <sup className="text-[10px] font-body opacity-60 tracking-wider">SVF</sup>
+            Nhật Quang {site.brandTag && <sup className="text-[10px] font-body opacity-60 tracking-wider">{site.brandTag}</sup>}
           </div>
           <div className="hidden lg:flex items-center gap-8">
             {[
@@ -674,7 +785,12 @@ const Home = ({
               </div>
             </div>
             <div className="relative animate-fade-rise-delay-2 group/hero">
-              <TiltCard className="aspect-[3/4] w-full max-w-[400px] mx-auto" title="Nhật Quang" image="/assets/avatar.jpg" />
+              <TiltCard
+                className="aspect-[3/4] w-full max-w-[400px] mx-auto"
+                title="Nhật Quang"
+                image="/assets/avatar.jpg"
+                badge={site.heroBadgeHidden ? undefined : { label: tf(site.heroBadgeLabel, site.en?.heroBadgeLabel), value: tf(site.heroBadgeValue, site.en?.heroBadgeValue) }}
+              />
               <div className="absolute -bottom-6 -right-6 liquid-glass p-6 rounded-2xl hidden lg:block backdrop-blur-2xl border border-white/10 shadow-2xl z-30 min-w-[200px]">
                  <p className="text-[10px] uppercase tracking-widest text-white/40 mb-1">{t("hero.dob")}</p>
                  <p className="text-xl font-display">08/04/2003</p>
@@ -727,6 +843,19 @@ const Home = ({
                 </div>
               </div>
             </div>
+
+          {visibleAwards.length > 0 && (
+            <div id="awards" className="border-t border-white/5 mt-32 pt-24 text-left">
+              <h2 className="font-display text-5xl text-white mb-12">
+                {t("awards.titleMain")} <em className="not-italic text-white/40">{t("awards.titleEm")}</em>
+              </h2>
+              <div className="divide-y divide-white/5 border-y border-white/5">
+                {visibleAwards.map((award) => (
+                  <AwardRow key={award.id} award={award} />
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         <section id="projects" className="py-32 bg-black/40 backdrop-blur-md border-t border-white/5">
@@ -766,6 +895,30 @@ const Home = ({
               </div>
             )}
 
+            {organizations.length > 1 && (
+              <div className="flex flex-wrap items-center gap-3 -mt-6 mb-12">
+                <span className="text-[10px] uppercase tracking-[0.3em] text-white/30 mr-2">{t("projects.filterOrg")}</span>
+                {[null, ...organizations].map((org) => (
+                  <button
+                    key={org ?? "all-org"}
+                    type="button"
+                    onClick={() => selectOrg(org)}
+                    className={cn(
+                      "rounded-full border px-4 py-2 text-xs transition-all cursor-pointer",
+                      activeOrg === org
+                        ? "bg-white/90 text-black border-white"
+                        : "border-white/10 text-white/50 hover:text-white hover:border-white/30"
+                    )}
+                  >
+                    {org ? tx(org) : t("projects.filterAll")}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {visibleProjects.length === 0 ? (
+              <p className="text-white/40">{t("projects.empty")}</p>
+            ) : (
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-24 items-start">
               {/* Project Navigation List */}
               <div className="space-y-4 text-left max-h-[600px] overflow-y-auto pr-4 custom-scrollbar">
@@ -840,6 +993,9 @@ const Home = ({
                         <span className="text-[10px] font-body tracking-[0.3em] uppercase text-white/40 px-3 py-1 border border-white/10 rounded-full">
                           {tf(activeProject.role, activeProject.en?.role)}
                         </span>
+                        {activeProject.organization && (
+                          <span className="text-xs text-white/40">{tf(activeProject.organization, activeProject.en?.organization)}</span>
+                        )}
                       </div>
                       <h3 className="font-display text-4xl md:text-5xl text-white leading-[1.1]">
                         {tf(activeProject.title, activeProject.en?.title)}
@@ -855,6 +1011,7 @@ const Home = ({
                 </AnimatePresence>
               </div>
             </div>
+            )}
           </div>
         </section>
 
@@ -967,25 +1124,33 @@ const Home = ({
               </div>
             </div>
 
-            {/* Dynamic activities (format: Hành Trình Về Nguồn & Tu Tập) */}
-            {activities.filter((a) => !a.hidden).map((activity) => (
-              <div key={activity.id} className="space-y-16 border-t border-white/5 pt-24 mt-24">
-                <div className="border-l-4 border-white/20 pl-6 space-y-4">
-                  <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">{tf(activity.label, activity.en?.label)}</span>
-                  <h3 className="font-display text-3xl md:text-5xl text-white leading-tight">
-                    {tf(activity.title, activity.en?.title)}
-                  </h3>
-                  <p className="text-white/50 text-base max-w-4xl font-light leading-relaxed">
-                    {tf(activity.description, activity.en?.description)}
-                  </p>
+            {/* Activities: compact card grid, newest first (order set in /admin) */}
+            {visibleActivities.length > 0 && (
+              <div className="border-t border-white/5 pt-24 mt-24 space-y-12">
+                <div className="border-l-4 border-white/20 pl-6 space-y-2">
+                  <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">{t("activities.label")}</span>
+                  <h3 className="font-display text-3xl md:text-5xl text-white leading-tight">{t("activities.title")}</h3>
                 </div>
-                <ActivityGallery
-                  folder={activity.folder}
-                  maxImages={activity.maxImages}
-                  galleryLabel={tf(activity.galleryLabel, activity.en?.galleryLabel)}
-                />
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {shownActivities.map((activity) => (
+                    <ActivityCard
+                      key={activity.id}
+                      activity={activity}
+                      onOpen={() => navigate(`/activity/${encodeURIComponent(activity.id)}`)}
+                    />
+                  ))}
+                </div>
+                {visibleActivities.length > previewCount && (
+                  <div className="flex justify-center">
+                    <GlassButton variant="small" onClick={() => setShowAllActivities((v) => !v)}>
+                      {showAllActivities
+                        ? t("activities.less")
+                        : `${t("activities.more")} (${visibleActivities.length - previewCount})`}
+                    </GlassButton>
+                  </div>
+                )}
               </div>
-            ))}
+            )}
           </div>
         </section>
 
@@ -1062,6 +1227,7 @@ export default function App() {
       category: p.category,
       description: p.description,
       imageUrl: p.imageUrl,
+      organization: p.organization,
       en: p.en,
     }));
 
@@ -1077,12 +1243,15 @@ export default function App() {
               projects={projects}
               curated={content.curatedMoments}
               activities={content.activities}
+              site={content.site}
+              awards={content.awards}
               about={content.about}
               beyondWorkspace={content.beyondWorkspace}
             />
           }
         />
         <Route path="/project/:id" element={<ProjectDetailsPage />} />
+        <Route path="/activity/:id" element={<ActivityDetailsPage />} />
         <Route path="/admin" element={<AdminPage />} />
       </Routes>
       <ChatAssistant />
