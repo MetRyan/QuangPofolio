@@ -4,7 +4,34 @@
     "heroBadgeLabel": "Active Project",
     "heroBadgeValue": "Fintech Hub 2026",
     "heroBadgeHidden": false,
-    "activitiesPreviewCount": 6
+    "activitiesPreviewCount": 6,
+    "introEnabled": true,
+    "introImages": [
+      "/assets/intro/1.jpg",
+      "/assets/intro/2.jpg",
+      "/assets/intro/3.jpg",
+      "/assets/intro/4.jpg",
+      "/assets/intro/5.jpg",
+      "/assets/intro/6.jpg",
+      "/assets/intro/7.jpg",
+      "/assets/intro/8.jpg",
+      "/assets/intro/9.jpg",
+      "/assets/intro/10.jpg",
+      "/assets/intro/11.jpg",
+      "/assets/intro/12.jpg",
+      "/assets/intro/13.jpg",
+      "/assets/intro/14.jpg",
+      "/assets/intro/15.jpg",
+      "/assets/intro/16.jpg",
+      "/assets/intro/17.jpg",
+      "/assets/intro/18.jpg",
+      "/assets/intro/19.jpg",
+      "/assets/intro/20.jpg",
+      "/assets/intro/21.jpg",
+      "/assets/intro/22.jpg",
+      "/assets/intro/23.jpg",
+      "/assets/intro/24.jpg"
+    ]
   },
   "awards": [
     {

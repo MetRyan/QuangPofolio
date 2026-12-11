@@ -637,6 +637,28 @@ function SiteAdmin({ site, onChange }: { site: SiteSettings; onChange: (site: Si
           />
         </div>
       </div>
+      <div className="rounded-2xl border border-white/10 p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <p className="text-xs uppercase tracking-widest text-white/50">Màn hình mở đầu (vòng ảnh xoay)</p>
+          <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={site.introEnabled}
+              onChange={(e) => onChange({ ...site, introEnabled: e.target.checked })}
+            />
+            Bật
+          </label>
+        </div>
+        <Field
+          label="Ảnh trong vòng — mỗi dòng một đường dẫn (nên dùng ảnh nhỏ, ngang)"
+          textarea
+          value={(site.introImages ?? []).join("\n")}
+          onChange={(v) => onChange({ ...site, introImages: v.split("\n").map((x) => x.trim()).filter(Boolean) })}
+        />
+        <p className="text-[11px] text-white/35">
+          Hiện mỗi lần khách mở web (1 lần mỗi phiên), tự đóng sau ~4 giây hoặc khi chạm/cuộn. Ảnh được trộn ngẫu nhiên mỗi lần.
+        </p>
+      </div>
       <Field
         label="Số hoạt động hiện ở trang chủ trước nút 'Xem thêm'"
         value={String(site.activitiesPreviewCount)}

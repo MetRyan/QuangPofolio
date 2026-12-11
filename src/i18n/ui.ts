@@ -51,6 +51,9 @@ export type UiKey =
   | "activities.less"
   | "activities.viewDetails"
   | "awards.titleMain"
+  | "intro.tagline"
+  | "intro.hint"
+  | "intro.skip"
   | "skills.label"
   | "experience.highlights"
   | "skills.titleMain"
@@ -70,6 +73,12 @@ export const UI: Record<UiKey, { vi: string } & Partial<Record<Lang, string>>> =
   "activities.viewDetails": { vi: "Xem chi tiết", en: "View details" },
   "awards.titleMain": { vi: "Giải thưởng &", en: "Awards &" },
   "skills.label": { vi: "Kỹ năng", en: "Skills" },
+  "intro.tagline": {
+    vi: "Kết nối hệ sinh thái đổi mới sáng tạo Việt Nam với thế giới",
+    en: "Connecting Vietnam's innovation ecosystem with the world",
+  },
+  "intro.hint": { vi: "Chạm hoặc cuộn để vào", en: "Tap or scroll to enter" },
+  "intro.skip": { vi: "Bỏ qua", en: "Skip" },
   "experience.highlights": { vi: "Năng lực & đóng góp nổi bật", en: "Key capabilities & contributions" },
   "skills.titleMain": { vi: "Kỹ năng &", en: "Skills &" },
   "skills.titleEm": { vi: "Năng lực", en: "Capabilities" },

@@ -131,6 +131,10 @@ export interface SiteSettings {
   heroBadgeLabel: string;
   heroBadgeValue: string;
   heroBadgeHidden: boolean;
+  /** Opening screen with rotating photo rings (shown once per visit) */
+  introEnabled: boolean;
+  /** Small photos used in the opening rings (picked in random order) */
+  introImages: string[];
   /** How many activity cards to show before "See more" */
   activitiesPreviewCount: number;
   en?: Partial<Record<"heroBadgeLabel" | "heroBadgeValue", string>>;

@@ -110,3 +110,28 @@
 .font-display {
   font-family: var(--font-display);
 }
+
+/* Opening intro ring */
+.intro-ring-box {
+  --ring: min(94vw, 88vh, 920px);
+  width: var(--ring);
+  height: var(--ring);
+  margin-left: calc(var(--ring) / -2);
+  margin-top: calc(var(--ring) / -2);
+}
+@media (max-width: 640px) {
+  .intro-ring-box {
+    --ring: min(150vw, 92vh);
+  }
+}
+@keyframes intro-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.intro-spin {
+  animation: intro-spin 48s linear infinite;
+}
+.intro-spin-reverse {
+  animation: intro-spin 70s linear infinite reverse;
+}

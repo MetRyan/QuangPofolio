@@ -13,6 +13,7 @@ import ActivityDetailsPage from "./ActivityDetails";
 import AdminPage from "./Admin";
 import { ChatAssistant } from "./components/ChatAssistant";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
+import { IntroRing } from "./components/IntroRing";
 import { LanguageProvider, useI18n } from "./i18n/LanguageContext";
 import type {
   ActivityContent,
@@ -851,6 +852,7 @@ const Home = ({
 
   return (
     <div className="relative min-h-screen bg-[hsl(var(--background))] text-left">
+      {site.introEnabled && <IntroRing images={site.introImages ?? []} name="Trần Nhật Quang" />}
       {/* Video Background */}
       <div className="fixed inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
         <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-40 scale-[1.02]">

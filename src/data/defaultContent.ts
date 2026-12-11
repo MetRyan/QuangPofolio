@@ -6,6 +6,8 @@ export const defaultContent: SiteContent = {
     heroBadgeLabel: "Active Project",
     heroBadgeValue: "Fintech Hub 2026",
     heroBadgeHidden: false,
+    introEnabled: true,
+    introImages: Array.from({ length: 24 }, (_, i) => `/assets/intro/${i + 1}.jpg`),
     activitiesPreviewCount: 6,
   },
   awards: [],
