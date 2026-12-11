@@ -25,28 +25,8 @@
   ],
   "skills": {
     "hidden": false,
-    "chips": [
-      "Lập kế hoạch & Ngân sách",
-      "Quản lý đối tác & các bên liên quan",
-      "Thâm nhập thị trường & Kết nối kinh doanh",
-      "Tổ chức sự kiện & Xúc tiến thương mại",
-      "Họp B2B / B2G & sự kiện thương mại",
-      "Lãnh đạo nhóm",
-      "Theo dõi dự án, KPI & báo cáo",
-      "Excel, PowerPoint, Google Workspace",
-      "Kỹ thuật phần mềm & UX cơ bản"
-    ],
-    "chipsEn": [
-      "Planning & Budgeting",
-      "Stakeholder & Partner Management",
-      "Market Entry & Business Matching",
-      "Event & Trade Activation",
-      "B2B / B2G meetings & trade events",
-      "Team Leadership",
-      "Project tracking, KPIs & reporting",
-      "Excel, PowerPoint, Google Workspace",
-      "Software Engineering & UX basics"
-    ],
+    "chips": [],
+    "chipsEn": [],
     "items": [
       {
         "id": "skill-1",
