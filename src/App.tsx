@@ -337,6 +337,22 @@ const RetreatCard = ({ imgUrl, idx, rot, yOff }: { imgUrl: string; idx: number; 
   );
 };
 
+const FeatureImage = ({ imgUrl, idx }: { imgUrl: string; idx: number; key?: React.Key }) => {
+  const [hidden, setHidden] = useState(false);
+  if (hidden) return null;
+  return (
+    <div className="group relative aspect-[4/3] rounded-[2rem] overflow-hidden border border-white/10 bg-zinc-950 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+      <img
+        src={imgUrl}
+        alt={`Activity ${idx + 1}`}
+        className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-500"
+        onError={() => setHidden(true)}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+    </div>
+  );
+};
+
 const ActivityGallery = ({
   folder,
   maxImages,
@@ -383,6 +399,20 @@ const ActivityGallery = ({
     }, 4000);
     return () => clearInterval(interval);
   }, [isHovered]);
+
+  // Few photos (1–3): show them side by side, large and straight, instead of the scrolling strip
+  if (maxImages <= 3) {
+    return (
+      <div className="space-y-6">
+        <h4 className="text-xs font-mono uppercase tracking-widest text-white/40 pl-4">{galleryLabel}</h4>
+        <div className={cn("grid gap-6", maxImages > 1 && "md:grid-cols-2", maxImages > 2 && "lg:grid-cols-3")}>
+          {images.map((imgUrl, idx) => (
+            <FeatureImage key={imgUrl} imgUrl={imgUrl} idx={idx} />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div 
