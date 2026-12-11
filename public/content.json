@@ -1,6 +1,21 @@
 {
   "projects": [
     {
+      "id": 11,
+      "title": "K-WATER 2026 | Nhìn lại hành trình PoC Field Trip",
+      "subtitle": "Kết nối công nghệ Hàn Quốc, mở rộng cơ hội tại Việt Nam",
+      "role": "PROJECT MANAGER",
+      "category": "Hợp tác quốc tế",
+      "description": "Hành trình PoC Field Trip đưa 3 startup công nghệ Hàn Quốc đến Việt Nam để gặp gỡ nhà đầu tư, chuyên gia và đối tác, mở đường cho các dự án thử nghiệm (PoC) thực tế.",
+      "longDescription": "K-WATER 2026 | NHÌN LẠI HÀNH TRÌNH POC FIELD TRIP: KẾT NỐI CÔNG NGHỆ HÀN QUỐC, MỞ RỘNG CƠ HỘI TẠI VIỆT NAM.\n\nTrong khuôn khổ chương trình 2026 K-water Startup Market Discovery & PoC Program do K-water tài trợ, AndOne và Startup Vietnam Foundation (SVF) đồng triển khai, ba startup công nghệ Hàn Quốc GEOBOT, Heat Solutions và EgisNet đã có hành trình 3 ngày (27–29/10/2026) tại TP.HCM. Chương trình gồm Mini Demo-Day với hội đồng chuyên gia và nhà đầu tư, các buổi gặp gỡ PoC trực tiếp với doanh nghiệp đối tác, cùng phiên chia sẻ về hệ sinh thái khởi nghiệp Việt Nam — mở ra cơ hội hợp tác và thử nghiệm giải pháp công nghệ Hàn Quốc tại thị trường Việt Nam.",
+      "location": "TP.HCM, Vietnam",
+      "date": "October 2026",
+      "imageUrl": "/assets/projects/kwater_2026/1.jpg",
+      "imageFolder": "kwater_2026",
+      "maxImages": 5,
+      "hidden": false
+    },
+    {
       "id": 8,
       "title": "Vietnam Innovation Challenge (ViGen)",
       "subtitle": "NIC x Meta x AI for Vietnam",
@@ -208,6 +223,16 @@
       "folder": "DaihocNongLam",
       "maxImages": 20,
       "hidden": false
+    },
+    {
+      "id": "activity-vsic-2026",
+      "label": "Vinh dự ngồi ghế Ban Giám khảo",
+      "title": "VSIC 2026 – Vietnam Social Innovation Challenge",
+      "description": "Honored to join VSIC 2026 – Vietnam Social Innovation Challenge as a judge, a nationwide competition empowering young people to develop solutions to social challenges.",
+      "galleryLabel": "VSIC 2026",
+      "folder": "VSIC2026",
+      "maxImages": 20,
+      "hidden": true
     }
   ],
   "about": {
