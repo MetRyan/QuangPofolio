@@ -16,10 +16,19 @@ function shuffle<T>(list: T[]): T[] {
 
 function shouldShowIntro(): boolean {
   try {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
+    // "?intro" in the address always shows it (handy for checking)
+    if (new URLSearchParams(window.location.search).has("intro")) return true;
     return sessionStorage.getItem(SEEN_KEY) !== "1";
   } catch {
     return true;
+  }
+}
+
+function prefersReducedMotion(): boolean {
+  try {
+    return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  } catch {
+    return false;
   }
 }
 
@@ -30,6 +39,8 @@ function shouldShowIntro(): boolean {
 export function IntroRing({ images, name }: { images: string[]; name: string }) {
   const { t } = useI18n();
   const [visible, setVisible] = useState(() => images.length > 0 && shouldShowIntro());
+  // Devices with "reduce motion" turned on get the same screen, just without spinning
+  const still = useMemo(() => prefersReducedMotion(), []);
 
   const { outer, inner } = useMemo(() => {
     const pool = shuffle(images);
@@ -95,8 +106,8 @@ export function IntroRing({ images, name }: { images: string[]; name: string }) 
             animate={{ scale: 1, opacity: 1, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } }}
             exit={{ scale: 2.6, opacity: 0, transition: { duration: 0.9, ease: [0.65, 0, 0.35, 1] } }}
           >
-            <Ring list={outer} radius={0.41} tile={0.17} className="intro-spin" />
-            <Ring list={inner} radius={0.3} tile={0.1} className="intro-spin-reverse" faded />
+            <Ring list={outer} radius={0.41} tile={0.17} className={still ? "" : "intro-spin"} />
+            <Ring list={inner} radius={0.3} tile={0.1} className={still ? "" : "intro-spin-reverse"} faded />
             <div
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
               style={{
