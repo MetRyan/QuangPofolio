@@ -28,6 +28,30 @@ const GalleryImage = ({ img, alt, i }: { img: string; alt: string; i: number; ke
   );
 };
 
+/** Plain text with blank lines between paragraphs; lines starting with "## " become sub-headings. */
+const RichText = ({ text }: { text: string }) => {
+  const blocks = text.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  return (
+    <div className="space-y-8">
+      {blocks.map((block, i) => {
+        const lines = block.split("\n");
+        const heading = lines[0].startsWith("## ") ? lines[0].slice(3) : null;
+        const body = heading ? lines.slice(1) : lines;
+        return (
+          <div key={i} className="space-y-3">
+            {heading && <h3 className="font-display text-2xl md:text-3xl text-white leading-snug">{heading}</h3>}
+            {body.map((line, j) => (
+              <p key={j} className="text-white/65 text-lg leading-relaxed font-light">
+                {line}
+              </p>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 export default function ActivityDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -81,9 +105,7 @@ export default function ActivityDetails() {
           {tf(activity.label, activity.en?.label)}
         </p>
         <h1 className="font-display text-4xl md:text-6xl leading-[1.05] tracking-tight">{title}</h1>
-        <p className="text-white/60 text-lg md:text-xl leading-relaxed font-light whitespace-pre-line">
-          {tf(activity.description, activity.en?.description)}
-        </p>
+        <RichText text={tf(activity.description, activity.en?.description)} />
       </section>
 
       <section className="px-8 pb-32 max-w-7xl mx-auto">

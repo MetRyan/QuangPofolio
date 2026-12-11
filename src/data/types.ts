@@ -146,6 +146,8 @@ export interface SkillItem {
   /** Longer text shown after "See more" */
   detail: string;
   hidden: boolean;
+  /** Show inside this experience card (e.g. "exp-svf"). Empty = show under the skill tags. */
+  experienceId?: string;
   en?: Partial<Record<SkillTextField, string>>;
 }
 

@@ -5,7 +5,7 @@
 
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "motion/react";
 import React, { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink, Mail, MapPin } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Mail, MapPin } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
 import ProjectDetailsPage from "./ProjectDetails";
@@ -402,31 +402,81 @@ const ActivityCard = ({
   );
 };
 
-const SkillsBlock = ({ skills }: { skills: SkillsContent }) => {
+const SkillTags = ({ skills }: { skills: SkillsContent }) => {
   const { t, lang } = useI18n();
   const chips = skills.chips.map((c, i) => (lang === "en" && skills.chipsEn?.[i]?.trim() ? skills.chipsEn[i] : c));
-  const items = skills.items.filter((s) => !s.hidden);
+  const loose = skills.items.filter((s) => !s.hidden && !s.experienceId);
+  if (chips.length === 0 && loose.length === 0) return null;
   return (
-    <div id="skills" className="border-t border-white/5 mt-32 pt-24 text-left space-y-12">
-      <h2 className="font-display text-5xl text-white">
-        {t("skills.titleMain")} <em className="not-italic text-white/40">{t("skills.titleEm")}</em>
-      </h2>
+    <div id="skills" className="border-t border-white/5 pt-12">
+      <p className="text-xs text-white/30 mb-5 tracking-[0.3em] uppercase">{t("skills.label")}</p>
       {chips.length > 0 && (
-        <div className="flex flex-wrap gap-2">
+        <ul className="flex flex-wrap gap-x-2 gap-y-2.5">
           {chips.map((c, i) => (
-            <span key={`${c}-${i}`} className="text-sm bg-white/5 text-white/80 px-4 py-2 rounded-full border border-white/10">
+            <li
+              key={`${c}-${i}`}
+              className="text-[13px] text-white/75 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03]"
+            >
               {c}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
-      {items.length > 0 && (
-        <div className="grid md:grid-cols-2 gap-x-12 border-t border-white/5">
-          {items.map((item) => (
+      {loose.length > 0 && (
+        <div className="mt-8 border-t border-white/5">
+          {loose.map((item) => (
             <SkillRow key={item.id} item={item} />
           ))}
         </div>
       )}
+    </div>
+  );
+};
+
+const ExperienceHighlights = ({ items }: { items: SkillItem[] }) => {
+  const { t, tf } = useI18n();
+  const [open, setOpen] = useState(false);
+  if (items.length === 0) return null;
+  return (
+    <div className="mt-8 pt-6 border-t border-white/10">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group/hl"
+      >
+        <span className="text-xs uppercase tracking-[0.25em] text-white/50 group-hover/hl:text-white transition-colors">
+          {t("experience.highlights")} · {items.length}
+        </span>
+        <span className="w-8 h-8 shrink-0 rounded-full border border-white/15 flex items-center justify-center text-white/60 group-hover/hl:text-white group-hover/hl:border-white/40 transition-all">
+          <ChevronDown size={14} className={cn("transition-transform duration-300", open && "rotate-180")} />
+        </span>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.ol
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="overflow-hidden"
+          >
+            {items.map((item, i) => {
+              const detail = tf(item.detail, item.en?.detail);
+              return (
+                <li key={item.id} className="grid grid-cols-[2rem_1fr] gap-2 pt-6">
+                  <span className="font-mono text-[11px] text-white/30 pt-1">{String(i + 1).padStart(2, "0")}</span>
+                  <div className="space-y-1.5">
+                    <p className="text-white font-medium leading-snug">{tf(item.title, item.en?.title)}</p>
+                    <p className="text-white/60 text-sm leading-relaxed">{tf(item.summary, item.en?.summary)}</p>
+                    {detail && <p className="text-white/40 text-sm leading-relaxed">{detail}</p>}
+                  </div>
+                </li>
+              );
+            })}
+          </motion.ol>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
@@ -876,6 +926,7 @@ const Home = ({
                     ))}
                   </div>
                 </div>
+                {!skills.hidden && <SkillTags skills={skills} />}
               </div>
               <div className="space-y-12 animate-fade-rise">
                 <div>
@@ -895,16 +946,17 @@ const Home = ({
                         <p className="text-xs text-white/30 mb-1 tracking-widest">{tx(item.period)}</p>
                         <h4 className="text-2xl font-display text-white">{tx(item.company)}</h4>
                         <p className="text-white/60 mt-4 leading-relaxed">{tx(item.description)}</p>
+                        {!skills.hidden && (
+                          <ExperienceHighlights
+                            items={skills.items.filter((s) => !s.hidden && s.experienceId === item.id)}
+                          />
+                        )}
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
             </div>
-
-          {!skills.hidden && (skills.chips.length > 0 || skills.items.some((s) => !s.hidden)) && (
-            <SkillsBlock skills={skills} />
-          )}
 
           {visibleAwards.length > 0 && (
             <div id="awards" className="border-t border-white/5 mt-32 pt-24 text-left">

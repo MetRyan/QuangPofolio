@@ -430,7 +430,13 @@ export default function AdminPage() {
           />
         )}
 
-        {tab === "skills" && <SkillsAdmin skills={content.skills} onChange={(skills) => patch({ ...content, skills })} />}
+        {tab === "skills" && (
+          <SkillsAdmin
+            skills={content.skills}
+            experiences={content.about.experience}
+            onChange={(skills) => patch({ ...content, skills })}
+          />
+        )}
 
         {tab === "site" && <SiteAdmin site={content.site} onChange={(site) => patch({ ...content, site })} />}
 
@@ -640,7 +646,15 @@ function SiteAdmin({ site, onChange }: { site: SiteSettings; onChange: (site: Si
   );
 }
 
-function SkillsAdmin({ skills, onChange }: { skills: SkillsContent; onChange: (skills: SkillsContent) => void }) {
+function SkillsAdmin({
+  skills,
+  experiences,
+  onChange,
+}: {
+  skills: SkillsContent;
+  experiences: { id: string; company: string }[];
+  onChange: (skills: SkillsContent) => void;
+}) {
   const [openId, setOpenId] = useState<string | null>(null);
   const lines = (v: string) => v.split("\n").map((x) => x.trim()).filter(Boolean);
   const patchItem = (id: string, fn: (s: SkillItem) => SkillItem) =>
@@ -658,7 +672,7 @@ function SkillsAdmin({ skills, onChange }: { skills: SkillsContent; onChange: (s
         </label>
       </div>
       <p className="text-xs text-white/40">
-        Mục nằm dưới phần Kinh nghiệm. Mỗi năng lực chỉ hiện tiêu đề + 1 dòng tóm tắt; phần chi tiết hiện khi người xem bấm "Xem thêm".
+        Thẻ kỹ năng hiện dưới phần Học vấn. Mỗi năng lực chính được gắn vào một thẻ Kinh nghiệm (vd: SVF) và chỉ mở ra khi người xem bấm "Năng lực &amp; đóng góp nổi bật". Đổi công ty thì tạo thẻ kinh nghiệm mới ở tab Học vấn &amp; KN rồi gắn năng lực vào đó.
       </p>
 
       <div className="liquid-glass rounded-[2rem] border border-white/10 p-6 grid md:grid-cols-2 gap-4">
@@ -742,7 +756,22 @@ function SkillsAdmin({ skills, onChange }: { skills: SkillsContent; onChange: (s
                 <div className="space-y-3">
                   <Field label="Tiêu đề" value={s.title} onChange={(v) => patchItem(s.id, (x) => ({ ...x, title: v }))} />
                   <Field label="Tóm tắt 1 dòng (luôn hiện)" value={s.summary} onChange={(v) => patchItem(s.id, (x) => ({ ...x, summary: v }))} />
-                  <Field label="Chi tiết (hiện khi bấm Xem thêm)" textarea value={s.detail} onChange={(v) => patchItem(s.id, (x) => ({ ...x, detail: v }))} />
+                  <Field label="Chi tiết (hiện khi mở ra)" textarea value={s.detail} onChange={(v) => patchItem(s.id, (x) => ({ ...x, detail: v }))} />
+                  <label className="block space-y-1.5">
+                    <span className="text-[10px] uppercase tracking-widest text-white/40">Hiện trong thẻ kinh nghiệm</span>
+                    <select
+                      value={s.experienceId ?? ""}
+                      onChange={(e) => patchItem(s.id, (x) => ({ ...x, experienceId: e.target.value || undefined }))}
+                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 outline-none text-sm"
+                    >
+                      <option value="" className="bg-zinc-900">(Không gắn — hiện dưới thẻ kỹ năng)</option>
+                      {experiences.map((e) => (
+                        <option key={e.id} value={e.id} className="bg-zinc-900">
+                          {e.company}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 </div>
                 <div className="space-y-3 rounded-2xl border border-sky-300/20 bg-sky-300/5 p-4">
                   <Field label="Tiêu đề (EN)" value={s.en?.title ?? ""} onChange={(v) => patchEn(s.id, "title", v)} />
