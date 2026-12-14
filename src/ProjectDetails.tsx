@@ -77,10 +77,10 @@ export default function ProjectDetails() {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <nav className="fixed top-0 inset-x-0 z-50 p-8 flex justify-between items-center pointer-events-none">
+      <nav className="fixed top-0 inset-x-0 z-50 p-4 md:p-8 flex justify-between items-center pointer-events-none">
         <button
           onClick={() => navigate("/")}
-          className="pointer-events-auto liquid-glass w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-all cursor-pointer"
+          className="pointer-events-auto liquid-glass bg-black/70 backdrop-blur-md w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center hover:scale-110 transition-all cursor-pointer"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
@@ -91,7 +91,7 @@ export default function ProjectDetails() {
         </div>
       </nav>
 
-      <section className="pt-40 pb-20 px-8 max-w-7xl mx-auto">
+      <section className="pt-24 md:pt-40 pb-12 md:pb-20 px-5 md:px-8 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-16 items-end">
           <div className="space-y-6">
             <div className="flex items-center gap-4 animate-fade-rise">
@@ -99,7 +99,7 @@ export default function ProjectDetails() {
                 {tf(project.role, project.en?.role)}
               </span>
             </div>
-            <h1 className="font-display text-6xl md:text-8xl leading-[0.95] tracking-tight animate-fade-rise">
+            <h1 className="font-display text-4xl sm:text-6xl md:text-8xl leading-[1] md:leading-[0.95] tracking-tight animate-fade-rise">
               {tf(project.title, project.en?.title)}
             </h1>
           </div>
@@ -121,7 +121,7 @@ export default function ProjectDetails() {
         </div>
       </section>
 
-      <section className="px-8 pb-32 max-w-7xl mx-auto">
+      <section className="px-5 md:px-8 pb-20 md:pb-32 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-6">
           {images.map((img, i) => (
             <ProjectImageCard key={img} img={img} title={tf(project.title, project.en?.title)} i={i} delay={i * 0.05} />
@@ -129,7 +129,7 @@ export default function ProjectDetails() {
         </div>
       </section>
 
-      <section className="px-8 pb-40 max-w-7xl mx-auto text-center">
+      <section className="px-5 md:px-8 pb-24 md:pb-40 max-w-7xl mx-auto text-center">
         <h3 className="font-display text-4xl text-white/40 italic">
           "{t("projects.quote")}"
         </h3>

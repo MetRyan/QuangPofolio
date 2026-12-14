@@ -90,25 +90,25 @@ export default function ActivityDetails() {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <nav className="fixed top-0 inset-x-0 z-50 p-8 flex justify-between items-center pointer-events-none">
+      <nav className="fixed top-0 inset-x-0 z-50 p-4 md:p-8 flex justify-between items-center pointer-events-none">
         <button
           onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/"))}
           aria-label={t("projects.backHome")}
-          className="pointer-events-auto liquid-glass w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-all cursor-pointer"
+          className="pointer-events-auto liquid-glass bg-black/70 backdrop-blur-md w-11 h-11 md:w-12 md:h-12 rounded-full flex items-center justify-center hover:scale-110 transition-all cursor-pointer"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
       </nav>
 
-      <section className="pt-40 pb-16 px-8 max-w-5xl mx-auto space-y-8">
+      <section className="pt-24 md:pt-40 pb-12 md:pb-16 px-5 md:px-8 max-w-5xl mx-auto space-y-6 md:space-y-8">
         <p className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">
           {tf(activity.label, activity.en?.label)}
         </p>
-        <h1 className="font-display text-4xl md:text-6xl leading-[1.05] tracking-tight">{title}</h1>
+        <h1 className="font-display text-3xl sm:text-4xl md:text-6xl leading-[1.05] tracking-tight">{title}</h1>
         <RichText text={tf(activity.description, activity.en?.description)} />
       </section>
 
-      <section className="px-8 pb-32 max-w-7xl mx-auto">
+      <section className="px-5 md:px-8 pb-20 md:pb-32 max-w-7xl mx-auto">
         <p className="text-xs font-mono uppercase tracking-widest text-white/40 mb-6">
           {tf(activity.galleryLabel, activity.en?.galleryLabel)}
         </p>

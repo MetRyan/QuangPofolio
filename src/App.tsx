@@ -374,7 +374,7 @@ const ActivityCard = ({
     <button
       type="button"
       onClick={onOpen}
-      className="group text-left rounded-[2rem] overflow-hidden border border-white/10 bg-white/[0.02] hover:border-white/30 transition-all cursor-pointer flex flex-col"
+      className="group w-full text-left rounded-[2rem] overflow-hidden border border-white/10 bg-white/[0.02] hover:border-white/30 transition-all cursor-pointer flex flex-col"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-zinc-950">
         {!noCover && (
@@ -762,7 +762,7 @@ const TiltCard = ({
           x: useTransform(mouseXSpring, [-0.5, 0.5], ["10px", "-10px"]),
           y: useTransform(mouseYSpring, [-0.5, 0.5], ["10px", "-10px"])
         }}
-        className="absolute -top-10 -right-10 w-24 h-24 liquid-glass rounded-2xl backdrop-blur-3xl border border-white/20 flex items-center justify-center z-20 pointer-events-none"
+        className="hidden md:flex absolute -top-10 -right-10 w-24 h-24 liquid-glass rounded-2xl backdrop-blur-3xl border border-white/20 items-center justify-center z-20 pointer-events-none"
       >
          <div className="w-10 h-10 rounded-full border-2 border-white/40 border-dashed animate-spin-slow" />
       </motion.div>
@@ -851,7 +851,7 @@ const Home = ({
   }
 
   return (
-    <div className="relative min-h-screen bg-[hsl(var(--background))] text-left">
+    <div className="relative min-h-screen bg-[hsl(var(--background))] text-left overflow-x-clip">
       {site.introEnabled && <IntroRing images={site.introImages ?? []} name="Trần Nhật Quang" />}
       {/* Video Background */}
       <div className="fixed inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
@@ -862,8 +862,8 @@ const Home = ({
       </div>
 
       <div className="relative z-10">
-        <nav className="flex flex-row justify-between items-center px-8 py-6 max-w-7xl mx-auto gap-4">
-          <div className="font-display text-3xl tracking-tight text-white flex items-baseline gap-1 shrink-0">
+        <nav className="flex flex-row justify-between items-center px-5 md:px-8 py-4 md:py-6 max-w-7xl mx-auto gap-3">
+          <div className="font-display text-2xl md:text-3xl tracking-tight text-white flex items-baseline gap-1 shrink-0">
             Nhật Quang {site.brandTag && <sup className="text-[10px] font-body opacity-60 tracking-wider">{site.brandTag}</sup>}
           </div>
           <div className="hidden lg:flex items-center gap-8">
@@ -879,24 +879,26 @@ const Home = ({
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <LanguageSwitcher />
-            <GlassButton variant="small" onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}>
-              {t("nav.connect")}
-            </GlassButton>
+            <span className="hidden sm:inline-flex">
+              <GlassButton variant="small" onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}>
+                {t("nav.connect")}
+              </GlassButton>
+            </span>
           </div>
         </nav>
 
-        <section id="home" className="px-6 pt-32 pb-32 max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-[1fr_400px] gap-16 items-start w-full mb-32">
-            <div className="text-left space-y-8 pt-8">
+        <section id="home" className="px-5 md:px-6 pt-8 md:pt-32 pb-20 md:pb-32 max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-[1fr_400px] gap-12 lg:gap-16 items-start w-full mb-20 md:mb-32">
+            <div className="text-left space-y-6 md:space-y-8 pt-4 md:pt-8">
               <h1 className="font-display text-5xl sm:text-7xl lg:text-[100px] leading-[0.95] tracking-[-0.03em] font-normal animate-fade-rise">Trần Nhật Quang</h1>
-              <p className="text-white/60 text-lg sm:text-xl max-w-xl leading-relaxed animate-fade-rise-delay">"{t("hero.quote")}"</p>
+              <p className="text-white/60 text-base sm:text-xl max-w-xl leading-relaxed animate-fade-rise-delay">"{t("hero.quote")}"</p>
               <div className="animate-fade-rise-delay-2 pt-4">
                 <GlassButton onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}>{t("hero.cta")}</GlassButton>
               </div>
             </div>
             <div className="relative animate-fade-rise-delay-2 group/hero">
               <TiltCard
-                className="aspect-[3/4] w-full max-w-[400px] mx-auto"
+                className="aspect-[3/4] w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[400px] mx-auto"
                 title="Nhật Quang"
                 image="/assets/avatar.jpg"
                 badge={site.heroBadgeHidden ? undefined : { label: tf(site.heroBadgeLabel, site.en?.heroBadgeLabel), value: tf(site.heroBadgeValue, site.en?.heroBadgeValue) }}
@@ -908,7 +910,7 @@ const Home = ({
             </div>
           </div>
 
-          <div id="about" className="grid md:grid-cols-2 gap-24 items-start border-t border-white/5 pt-32 text-left">
+          <div id="about" className="grid md:grid-cols-2 gap-16 md:gap-24 items-start border-t border-white/5 pt-16 md:pt-32 text-left">
               <div className="space-y-12">
                 <div className="animate-fade-rise">
                   <h2 className="font-display text-5xl text-white mb-8">
@@ -961,7 +963,7 @@ const Home = ({
             </div>
 
           {visibleAwards.length > 0 && (
-            <div id="awards" className="border-t border-white/5 mt-32 pt-24 text-left">
+            <div id="awards" className="border-t border-white/5 mt-16 md:mt-32 pt-16 md:pt-24 text-left">
               <h2 className="font-display text-5xl text-white mb-12">
                 {t("awards.titleMain")} <em className="not-italic text-white/40">{t("awards.titleEm")}</em>
               </h2>
@@ -974,18 +976,18 @@ const Home = ({
           )}
         </section>
 
-        <section id="projects" className="py-32 bg-black/40 backdrop-blur-md border-t border-white/5">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-8 text-left">
+        <section id="projects" className="py-20 md:py-32 bg-black/40 backdrop-blur-md border-t border-white/5">
+          <div className="max-w-7xl mx-auto px-5 md:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-24 gap-6 md:gap-8 text-left">
               <div className="space-y-4">
                 <h2 className="font-display text-5xl md:text-7xl text-white">{t("projects.titleMain")} <em className="not-italic text-white/40">{t("projects.titleEm")}</em></h2>
                 <div className="h-1 w-24 bg-white/20" />
               </div>
-              <p className="text-white/50 max-w-sm text-lg leading-relaxed">{t("projects.intro")}</p>
+              <p className="text-white/50 max-w-sm text-base md:text-lg leading-relaxed">{t("projects.intro")}</p>
             </div>
             
             {categories.length > 1 && (
-              <div className="flex flex-wrap gap-3 mb-12" role="tablist" aria-label={t("projects.titleMain")}>
+              <div className="flex flex-nowrap md:flex-wrap gap-2 md:gap-3 mb-8 md:mb-12 overflow-x-auto no-scrollbar -mx-5 px-5 md:mx-0 md:px-0" role="tablist" aria-label={t("projects.titleMain")}>
                 {[null, ...categories].map((category) => {
                   const isActive = activeCategory === category;
                   const count = category ? projects.filter((p) => p.category === category).length : projects.length;
@@ -997,7 +999,7 @@ const Home = ({
                       aria-selected={isActive}
                       onClick={() => selectCategory(category)}
                       className={cn(
-                        "rounded-full border px-5 py-2.5 text-xs tracking-[0.15em] uppercase transition-all cursor-pointer",
+                        "shrink-0 whitespace-nowrap rounded-full border px-4 md:px-5 py-2.5 text-xs tracking-[0.15em] uppercase transition-all cursor-pointer",
                         isActive
                           ? "bg-white text-black border-white"
                           : "border-white/15 text-white/60 hover:text-white hover:border-white/40"
@@ -1035,7 +1037,27 @@ const Home = ({
             {visibleProjects.length === 0 ? (
               <p className="text-white/40">{t("projects.empty")}</p>
             ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-24 items-start">
+            <>
+            {/* Phone: swipeable project cards */}
+            <div className="lg:hidden -mx-5 px-5 flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2">
+              {visibleProjects.map((project) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => navigate(`/project/${project.id}`)}
+                  className="snap-start shrink-0 w-[84%] sm:w-[60%] text-left rounded-[1.75rem] overflow-hidden border border-white/10 bg-white/[0.04] flex flex-col"
+                >
+                  <img src={project.imageUrl} alt="" loading="lazy" className="w-full aspect-[4/3] object-cover" />
+                  <div className="p-5 space-y-2 flex-1 flex flex-col">
+                    <p className="text-[10px] tracking-[0.25em] uppercase text-white/45">{tf(project.category, project.en?.category)}</p>
+                    <h4 className="font-display text-2xl text-white leading-snug">{tf(project.title, project.en?.title)}</h4>
+                    <p className="text-white/60 text-sm leading-relaxed line-clamp-3">{tf(project.description, project.en?.description)}</p>
+                    <span className="mt-auto pt-3 text-xs text-white/70">{t("projects.viewDetails")} →</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+            <div className="hidden lg:grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-24 items-start">
               {/* Project Navigation List */}
               <div className="space-y-4 text-left max-h-[600px] overflow-y-auto pr-4 custom-scrollbar">
                 {visibleProjects.map((project, index) => (
@@ -1127,45 +1149,46 @@ const Home = ({
                 </AnimatePresence>
               </div>
             </div>
+            </>
             )}
           </div>
         </section>
 
         <VoyagerGallery curated={curated} />
 
-        <section id="gallery" className="py-32 bg-black/60 relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6 relative z-10">
-            <div className="text-center mb-24 space-y-6">
+        <section id="gallery" className="py-20 md:py-32 bg-black/60 relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-5 md:px-6 relative z-10">
+            <div className="text-center mb-12 md:mb-24 space-y-4 md:space-y-6">
               <h2 className="font-display text-5xl md:text-7xl text-white">
                 {tx(beyondWorkspace.titleMain)}{" "}
                 <em className="not-italic text-white/40">{tx(beyondWorkspace.titleEm)}</em>
               </h2>
-              <p className="text-white/50 text-lg max-w-2xl mx-auto">{tx(beyondWorkspace.subtitle)}</p>
+              <p className="text-white/50 text-base md:text-lg max-w-2xl mx-auto">{tx(beyondWorkspace.subtitle)}</p>
             </div>
 
             {!beyondWorkspace.leadership.hidden && (
-            <div className="mb-32 space-y-16">
+            <div className="mb-20 md:mb-32 space-y-10 md:space-y-16">
               <div className="border-l-4 border-white/20 pl-6 space-y-4">
                 <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">
                   {tx(beyondWorkspace.leadership.label)}
                 </span>
-                <h3 className="font-display text-3xl md:text-5xl text-white leading-tight">
+                <h3 className="font-display text-2xl md:text-5xl text-white leading-tight">
                   {tx(beyondWorkspace.leadership.title)}
                 </h3>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-12 items-stretch">
+              <div className="grid md:grid-cols-2 gap-6 md:gap-12 items-stretch">
                 <div className="flex flex-col gap-6 h-full justify-between">
-                  <div className="liquid-glass p-8 rounded-[2rem] border border-white/10 space-y-4 flex-grow">
+                  <div className="liquid-glass p-6 md:p-8 rounded-[2rem] border border-white/10 space-y-4 flex-grow">
                     <h4 className="text-sm font-mono uppercase tracking-widest text-white/60">
                       {tx(beyondWorkspace.leadership.missionTitle)}
                     </h4>
-                    <p className="text-white/80 text-lg leading-relaxed font-light whitespace-pre-line">
+                    <p className="text-white/80 text-base md:text-lg leading-relaxed font-light whitespace-pre-line">
                       {tx(beyondWorkspace.leadership.missionText)}
                     </p>
                   </div>
 
-                  <div className="liquid-glass p-8 rounded-[2rem] border border-white/10 space-y-4 flex-shrink-0">
+                  <div className="liquid-glass p-6 md:p-8 rounded-[2rem] border border-white/10 space-y-4 flex-shrink-0">
                     <h4 className="text-sm font-mono uppercase tracking-widest text-white/60">
                       {tx(beyondWorkspace.leadership.rolesTitle)}
                     </h4>
@@ -1182,17 +1205,17 @@ const Home = ({
                   </div>
                 </div>
 
-                <div className="space-y-6 flex flex-col h-[460px] md:h-[480px]">
-                  <h4 className="text-xs font-mono uppercase tracking-widest text-white/40 mb-2 pl-4 flex-shrink-0">
+                <div className="space-y-4 md:space-y-6 flex flex-col md:h-[480px] min-w-0">
+                  <h4 className="text-xs font-mono uppercase tracking-widest text-white/40 mb-2 md:pl-4 flex-shrink-0">
                     {tx(beyondWorkspace.leadership.programsTitle)}
                   </h4>
-                  <div className="space-y-4 overflow-y-auto pr-2 flex-grow custom-scrollbar">
+                  <div className="flex md:block gap-4 md:space-y-4 overflow-x-auto md:overflow-x-visible md:overflow-y-auto snap-x snap-mandatory md:snap-none -mx-5 px-5 md:mx-0 md:px-0 md:pr-2 flex-grow no-scrollbar md:custom-scrollbar">
                     {beyondWorkspace.leadership.programs
                       .filter((prog) => !prog.hidden)
                       .map((prog) => (
                         <div
                           key={prog.id}
-                          className="liquid-glass p-6 rounded-2xl border border-white/5 hover:border-white/25 transition-all space-y-2"
+                          className="snap-start shrink-0 w-[82%] md:w-auto liquid-glass p-6 rounded-2xl border border-white/5 hover:border-white/25 transition-all space-y-2"
                         >
                           <h5 className="font-display text-lg text-white font-medium">{tx(prog.title)}</h5>
                           <p className="text-white/60 text-sm leading-relaxed font-light">{tx(prog.desc)}</p>
@@ -1210,16 +1233,16 @@ const Home = ({
               />
             </div>
             )}
-  <div className="border-l-4 border-white/20 pl-6 space-y-4">
+            <div className="border-l-4 border-white/20 pl-6 space-y-4">
                 <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">{t("beyond.otherActivities")}</span>
-                <h3 className="font-display text-3xl md:text-5xl text-white leading-tight">
+                <h3 className="font-display text-2xl md:text-5xl text-white leading-tight">
                   {t("beyond.sportIntro")}
                 </h3>
               </div>
             {/* Layer 2: Thể Thao & Phong Cách Sống */}
-            <div className="space-y-12 border-t border-white/5 pt-16">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-[300px]">
-                <div className="md:col-span-2 md:row-span-2">
+            <div className="space-y-12 md:border-t border-white/5 pt-8 md:pt-16">
+              <div className="flex md:grid md:grid-cols-4 gap-4 md:gap-6 md:auto-rows-[300px] overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 md:mx-0 md:px-0 no-scrollbar">
+                <div className="snap-start shrink-0 w-[72%] h-[340px] md:w-auto md:h-auto md:col-span-2 md:row-span-2">
                   <TiltCard image="/assets/gallery/rugby3.jpg" className="w-full h-full">
                     <div className="absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-black/80 to-transparent">
                       <p className="text-xs uppercase tracking-widest text-white/60">Sport</p>
@@ -1227,11 +1250,11 @@ const Home = ({
                     </div>
                   </TiltCard>
                 </div>
-                <div className="md:col-span-2 md:row-span-1"><TiltCard image="/assets/gallery/trekking4.jpg" className="w-full h-full" /></div>
-                <div className="md:col-span-1 md:row-span-1"><TiltCard image="/assets/gallery/running1.jpg" className="w-full h-full" /></div>
-                <div className="md:col-span-1 md:row-span-1"><TiltCard image="/assets/gallery/running2.jpg" className="w-full h-full" /></div>
-                <div className="md:col-span-2 md:row-span-1"><TiltCard image="/assets/gallery/activity5.jpg" className="w-full h-full" /></div>
-                <div className="md:col-span-2 md:row-span-1">
+                <div className="snap-start shrink-0 w-[72%] h-[340px] md:w-auto md:h-auto md:col-span-2 md:row-span-1"><TiltCard image="/assets/gallery/trekking4.jpg" className="w-full h-full" /></div>
+                <div className="snap-start shrink-0 w-[72%] h-[340px] md:w-auto md:h-auto md:col-span-1 md:row-span-1"><TiltCard image="/assets/gallery/running1.jpg" className="w-full h-full" /></div>
+                <div className="snap-start shrink-0 w-[72%] h-[340px] md:w-auto md:h-auto md:col-span-1 md:row-span-1"><TiltCard image="/assets/gallery/running2.jpg" className="w-full h-full" /></div>
+                <div className="snap-start shrink-0 w-[72%] h-[340px] md:w-auto md:h-auto md:col-span-2 md:row-span-1"><TiltCard image="/assets/gallery/activity5.jpg" className="w-full h-full" /></div>
+                <div className="hidden md:block md:col-span-2 md:row-span-1">
                    <div className="liquid-glass w-full h-full rounded-[2rem] flex flex-col items-center justify-center p-8 text-center border border-white/5">
                       <p className="font-display text-3xl text-white mb-2 italic">Life in Motion</p>
                       <p className="text-white/40 text-sm">{t("beyond.lifeInMotionDesc")}</p>
@@ -1242,22 +1265,29 @@ const Home = ({
 
             {/* Activities: compact card grid, newest first (order set in /admin) */}
             {visibleActivities.length > 0 && (
-              <div className="border-t border-white/5 pt-24 mt-24 space-y-12">
+              <div className="border-t border-white/5 pt-16 md:pt-24 mt-16 md:mt-24 space-y-8 md:space-y-12">
                 <div className="border-l-4 border-white/20 pl-6 space-y-2">
                   <span className="text-xs font-mono uppercase tracking-[0.3em] text-white/40">{t("activities.label")}</span>
-                  <h3 className="font-display text-3xl md:text-5xl text-white leading-tight">{t("activities.title")}</h3>
+                  <h3 className="font-display text-2xl md:text-5xl text-white leading-tight">{t("activities.title")}</h3>
                 </div>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {shownActivities.map((activity) => (
-                    <ActivityCard
+                <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-5 px-5 sm:mx-0 sm:px-0 no-scrollbar">
+                  {visibleActivities.map((activity, index) => (
+                    <div
                       key={activity.id}
-                      activity={activity}
-                      onOpen={() => navigate(`/activity/${encodeURIComponent(activity.id)}`)}
-                    />
+                      className={cn(
+                        "snap-start shrink-0 w-[80%] sm:w-auto flex",
+                        !showAllActivities && index >= previewCount && "sm:hidden"
+                      )}
+                    >
+                      <ActivityCard
+                        activity={activity}
+                        onOpen={() => navigate(`/activity/${encodeURIComponent(activity.id)}`)}
+                      />
+                    </div>
                   ))}
                 </div>
                 {visibleActivities.length > previewCount && (
-                  <div className="flex justify-center">
+                  <div className="hidden sm:flex justify-center">
                     <GlassButton variant="small" onClick={() => setShowAllActivities((v) => !v)}>
                       {showAllActivities
                         ? t("activities.less")
@@ -1270,13 +1300,13 @@ const Home = ({
           </div>
         </section>
 
-        <section className="py-32 bg-black border-t border-white/5 relative">
-          <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-24 items-center">
+        <section id="contact" className="py-20 md:py-32 bg-black border-t border-white/5 relative">
+          <div className="max-w-7xl mx-auto px-5 md:px-6 grid md:grid-cols-2 gap-12 md:gap-24 items-center">
             <div className="space-y-8">
-              <h2 className="font-display text-6xl md:text-8xl text-white leading-[0.9]">{t("contact.titleMain")} <br/> <em className="not-italic text-white/40">{t("contact.titleEm")}</em></h2>
-              <p className="text-white/50 text-xl max-w-md">{t("contact.intro")}</p>
+              <h2 className="font-display text-5xl md:text-8xl text-white leading-[0.9]">{t("contact.titleMain")} <br/> <em className="not-italic text-white/40">{t("contact.titleEm")}</em></h2>
+              <p className="text-white/50 text-base md:text-xl max-w-md">{t("contact.intro")}</p>
               <div className="flex flex-col gap-4 text-white/80">
-                <div className="flex items-center gap-4 group"><div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all"><Mail className="w-5 h-5" /></div><span>quangtnh.asi@gmail.com</span></div>
+                <a href="mailto:quangtnh.asi@gmail.com" className="flex items-center gap-4 group"><div className="w-12 h-12 shrink-0 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all"><Mail className="w-5 h-5" /></div><span className="break-all">quangtnh.asi@gmail.com</span></a>
                 <div className="flex items-center gap-4 group"><div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all"><MapPin className="w-5 h-5" /></div><span>Ho Chi Minh City, Vietnam</span></div>
               </div>
               <div className="space-y-4 pt-4">
@@ -1297,19 +1327,31 @@ const Home = ({
                 </div>
               </div>
             </div>
-            <div className="liquid-glass p-12 rounded-[2rem] space-y-8">
+            <form
+              className="liquid-glass p-6 md:p-12 rounded-[2rem] space-y-6 md:space-y-8"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const f = new FormData(e.currentTarget);
+                const name = String(f.get("name") ?? "").trim();
+                const from = String(f.get("email") ?? "").trim();
+                const msg = String(f.get("message") ?? "").trim();
+                const subject = `Website – ${name || from || "Liên hệ"}`;
+                const body = `${msg}\n\n— ${name}${from ? ` (${from})` : ""}`;
+                window.location.href = `mailto:quangtnh.asi@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+              }}
+            >
                <h4 className="text-2xl font-display">{t("contact.formTitle")}</h4>
                <div className="space-y-4">
-                  <input type="text" placeholder={t("contact.name")} className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
-                  <input type="email" placeholder={t("contact.email")} className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
-                  <textarea placeholder={t("contact.message")} rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
-                  <button className="w-full bg-white text-black font-medium py-5 rounded-xl hover:bg-white/90 transition-all cursor-pointer">{t("contact.send")}</button>
+                  <input name="name" type="text" placeholder={t("contact.name")} className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
+                  <input name="email" type="email" placeholder={t("contact.email")} className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
+                  <textarea name="message" required placeholder={t("contact.message")} rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 outline-none focus:border-white/30 transition-colors" />
+                  <button type="submit" className="w-full bg-white text-black font-medium py-4 md:py-5 rounded-xl hover:bg-white/90 transition-all cursor-pointer">{t("contact.send")}</button>
                </div>
-            </div>
+            </form>
           </div>
-          <footer className="mt-32 pt-12 border-t border-white/5 max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8 pb-12">
+          <footer className="mt-20 md:mt-32 pt-10 md:pt-12 border-t border-white/5 max-w-7xl mx-auto px-5 md:px-6 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8 pb-10 md:pb-12 text-center">
             <div className="font-display text-2xl">Nhật Quang</div>
-            <div className="text-xs tracking-[0.2em] uppercase text-white/30 flex items-center justify-center gap-2">
+            <div className="text-[10px] md:text-xs tracking-[0.2em] uppercase text-white/30 flex items-center justify-center gap-2">
           {t("footer.copy")}
           <div className="w-1 h-1 rounded-full bg-green-500/40 animate-pulse" />
         </div>

@@ -135,3 +135,12 @@
 .intro-spin-reverse {
   animation: intro-spin 70s linear infinite reverse;
 }
+
+/* Horizontal swipe rows on phones: hide the scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
